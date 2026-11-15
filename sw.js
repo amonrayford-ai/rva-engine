@@ -5,24 +5,24 @@
    install the new worker copies every file whose hash is unchanged out of the previous cache, so a deploy only
    re-downloads what changed (three.js and the images usually stay put). GitHub Pages ignores _headers, so the
    worker has to do this itself. */
-const VERSION = '1.1.0-74537c8284';
+const VERSION = '1.1.0-35a9be824a';
 const CACHE = 'rva-engine-' + VERSION;
 const FILES = [
  {
   "u": "./",
-  "h": "108d96a45597"
+  "h": "04b2988fc11e"
  },
  {
   "u": "index.html",
-  "h": "108d96a45597"
+  "h": "04b2988fc11e"
  },
  {
   "u": "app.html",
-  "h": "53c778960af8"
+  "h": "3f119fd77691"
  },
  {
   "u": "site.css",
-  "h": "3eca6d1c78d2"
+  "h": "81dc280710c3"
  },
  {
   "u": "vendor/three-0.149.0.min.js",
