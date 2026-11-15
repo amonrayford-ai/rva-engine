@@ -40,90 +40,61 @@
 <main id="main">
   <section class="hero">
     <div class="hero-copy">
-      <h1>Your city, built like a toy box.</h1>
-      <p class="lede">Richmond in one pocket: the sky, a plan for tonight, your neighborhood, and the tools you actually use.</p>
+      <h1>Richmond, in one place.</h1>
+      <p class="lede">Events, neighborhoods, food, art and everyday city tools, under the Richmond sky.</p>
       <div class="ctas">
         <a class="btn" href="app.html">Open the app</a>
         <a class="text-link" href="#install">How to install</a>
       </div>
-      <p class="fine">Free, runs in your browser, works offline after the first visit. No account, no tracking: everything you save stays on your device. The Transit tab asks a relay for GRTC&rsquo;s public Pulse arrival times. It sends no account, location or saved data; like any web request, the relay&rsquo;s host (Cloudflare) sees your IP address and browser type.</p>
+      <p class="fine">Free. No account. Works offline after the first visit; saved picks stay on this device. The Transit tab asks a relay for GRTC&rsquo;s public Pulse arrival times. It sends no account, location or saved data; like any web request, the relay&rsquo;s host (Cloudflare) sees your IP address and browser type.</p>
     </div>
     <div class="hero-art">
       <canvas class="molten" width="160" height="90" aria-hidden="true"></canvas>
       <picture>
         <source type="image/webp" srcset="img/skyline-night-800.webp 800w, img/skyline-night-1600.webp 1600w" sizes="(min-width: 960px) 560px, 100vw">
-        <img src="img/skyline-night-800.webp" width="800" height="251" alt="A toy-3D Richmond skyline at night beside the James River, rendered in Blender">
+        <img src="img/skyline-night-800.webp" width="800" height="251" alt="A 3D-style Richmond skyline at night beside the James River, rendered in Blender">
       </picture>
     </div>
   </section>
 
   <figure class="pulse">
-    <canvas id="pulse" height="24" role="img" aria-label="City pulse: Richmond's sky color through the day, with bronze bars for how busy each hour gets (sample data)"></canvas>
-    <figcaption>City pulse: Richmond&rsquo;s sky through the day, and how busy it gets (sample data).</figcaption>
+    <canvas id="pulse" height="24" role="img" aria-label="City pulse: Richmond's sky color through the day, with bronze bars for sample event density by hour"></canvas>
+    <figcaption>Richmond&rsquo;s sky through the day; bronze bars show sample event density.</figcaption>
   </figure>
-
-
-  </div>
-
-  <section class="stats" aria-label="RVA Engine at a glance">
-    <div class="stat"><b class="stat-n">16</b><span>seeded events</span></div>
-    <div class="stat"><b class="stat-n">8</b><span>neighborhoods</span></div>
-    <div class="stat"><b class="stat-n">7</b><span>songs this week</span></div>
-    <div class="stat"><b class="stat-n">0</b><span>accounts required</span></div>
-  </section>
-
-  <section class="no-account" aria-labelledby="noacct">
-    <div class="noacct-card">
-      <div class="profile-head"><div class="profile-avatar" aria-hidden="true">R</div><div class="grow"><div class="profile-name">No account. No feed algorithm.</div><div class="den t-2xs">A city app that starts as yours, not ours.</div></div></div>
-      <p class="fine">Swipe, save, plan, add songs and support local work. The app keeps your picks on your device; community posts are the only thing designed to leave it, and those go through review.</p>
-    </div>
-  </section>
-
-  <section class="timeline" aria-labelledby="week">
-    <h2 id="week">A week in the city</h2>
-    <div class="timeline-track">
-      <article class="timeline-item"><span class="tl-dot" aria-hidden="true"></span><p class="tl-day">Mon</p><h3>Find the night</h3><p>Sky, moon and a short forecast set the tone.</p></article>
-      <article class="timeline-item"><span class="tl-dot" aria-hidden="true"></span><p class="tl-day">Wed</p><h3>Make a plan</h3><p>Save events, build a four-stop day and share the route.</p></article>
-      <article class="timeline-item"><span class="tl-dot" aria-hidden="true"></span><p class="tl-day">Fri</p><h3>Follow the city</h3><p>Food, art, banter, picks and pickup games in one place.</p></article>
-      <article class="timeline-item"><span class="tl-dot" aria-hidden="true"></span><p class="tl-day">Sun</p><h3>Add your own</h3><p>Post a find, support a neighbor’s work, or add a song.</p></article>
-    </div>
-  </section>
-
-
 
   <section class="features" aria-labelledby="what">
     <h2 id="what">What&rsquo;s inside</h2>
     <div class="feature">
       <div class="f-copy"><img class="f-ic" src="img/ic-sky.webp" width="56" height="56" alt=""><h3>City sky</h3>
-        <p>The home screen is the Richmond skyline under a real sky: sunrise, sunset and the moon phase are computed for the city&rsquo;s coordinates and Eastern time, with the clock and a short read on the night ahead.</p></div>
+        <p>Sunrise, sunset, moon phase and local time are calculated for Richmond, over the city skyline.</p></div>
       <figure class="phone"><img src="img/shot-home.webp" width="390" height="844" loading="lazy" decoding="async" alt="Home screen: the Richmond skyline under the live sun and moon, with the clock and tonight&#x27;s sky"></figure>
     </div>
     <div class="feature">
       <div class="f-copy"><img class="f-ic" src="img/ic-swipe.webp" width="56" height="56" alt=""><h3>Swipe deck</h3>
-        <p>Tonight&rsquo;s plans as cards. Swipe right or tap the heart for &ldquo;I&rsquo;ll be there&rdquo;, swipe left to skip, or tap the question mark for maybe. Filter by music, food, arts or outdoors; your picks are saved on your device for later.</p></div>
+        <p>Plans appear as cards. Save what you want, skip the rest, and filter by music, food, arts or outdoors.</p></div>
       <figure class="phone"><img src="img/shot-swipe.webp" width="390" height="844" loading="lazy" decoding="async" alt="Swipe screen: an event card with yes, maybe and no buttons"></figure>
     </div>
     <div class="feature">
       <div class="f-copy"><img class="f-ic" src="img/ic-map.webp" width="56" height="56" alt=""><h3>3D City Board</h3>
-        <p>Eight neighborhoods as little dioramas on a game board, from The Fan and Scott&rsquo;s Addition to Church Hill and Shockoe Bottom. Tap one to zoom in and see what&rsquo;s on there. Phones without 3D graphics get a fast 2D board instead.</p></div>
+        <p>Eight neighborhoods as a 3D board. Tap one to see what&rsquo;s there; older phones get a 2D board.</p></div>
       <figure class="phone"><img src="img/shot-map.webp" width="390" height="844" loading="lazy" decoding="async" alt="Map screen: eight toy-3D neighborhood dioramas on a board"></figure>
     </div>
     <div class="feature">
       <div class="f-copy"><img class="f-ic" src="img/ic-feeds.webp" width="56" height="56" alt=""><h3>Feeds</h3>
-        <p>Food, Canvas, Banter, Work, Flashback, Movies, Shows, Rec, Trails, Wheels and Feet: eleven local feeds, each one tap away on its own tile, with nothing hidden off the edge of the screen.</p></div>
+        <p>Local feeds for food, art, music, work, outdoors and more, each on its own tile.</p></div>
       <figure class="phone"><img src="img/shot-feeds.webp" width="390" height="844" loading="lazy" decoding="async" alt="Feeds screen: food, art and local news tiles"></figure>
     </div>
     <div class="feature">
       <div class="f-copy"><img class="f-ic" src="img/ic-life.webp" width="56" height="56" alt=""><h3>Life tools</h3>
-        <p>Watch alerts, holidays, date-night ideas, accessibility notes, transit times and a day planner: the small tools that make a city easier to live in.</p></div>
+        <p>Transit, accessibility notes, holidays, watch alerts, date ideas and a day planner.</p></div>
       <figure class="phone"><img src="img/shot-life.webp" width="390" height="844" loading="lazy" decoding="async" alt="Life screen: holidays, transit, accessibility and plan tools"></figure>
     </div>
   </section>
 
   <section id="install" class="install" aria-labelledby="inst">
     <h2 id="inst">Install on your phone</h2>
-    <p class="lede sm">Installed, the RVA Engine opens full screen from your home screen like any app, and keeps working without a connection.</p>
-    <p class="native" hidden><button class="btn" type="button" id="installBtn">Install the app</button></p>
+    <p class="lede sm">Add it to your home screen. It opens full screen and works offline.</p>
+    <p class="native" hidden><button class="btn ghost" type="button" id="installBtn">Install the app</button></p>
     <figure class="qr"><svg class="qr-code" viewBox="0 0 37 37" width="168" height="168" role="img" aria-labelledby="qrT" shape-rendering="crispEdges"><title id="qrT">QR code for the app</title><rect width="37" height="37" fill="#fff"/><path fill="#0B0A0E" d="M4 4h7v1h-7zM14 4h6v1h-6zM22 4h2v1h-2zM26 4h7v1h-7zM4 5h1v1h-1zM10 5h1v1h-1zM12 5h1v1h-1zM17 5h8v1h-8zM26 5h1v1h-1zM32 5h1v1h-1zM4 6h1v1h-1zM6 6h3v1h-3zM10 6h1v1h-1zM14 6h1v1h-1zM16 6h1v1h-1zM18 6h1v1h-1zM23 6h1v1h-1zM26 6h1v1h-1zM28 6h3v1h-3zM32 6h1v1h-1zM4 7h1v1h-1zM6 7h3v1h-3zM10 7h1v1h-1zM13 7h2v1h-2zM17 7h1v1h-1zM22 7h2v1h-2zM26 7h1v1h-1zM28 7h3v1h-3zM32 7h1v1h-1zM4 8h1v1h-1zM6 8h3v1h-3zM10 8h1v1h-1zM12 8h1v1h-1zM14 8h1v1h-1zM16 8h4v1h-4zM23 8h1v1h-1zM26 8h1v1h-1zM28 8h3v1h-3zM32 8h1v1h-1zM4 9h1v1h-1zM10 9h1v1h-1zM13 9h2v1h-2zM16 9h1v1h-1zM18 9h2v1h-2zM23 9h2v1h-2zM26 9h1v1h-1zM32 9h1v1h-1zM4 10h7v1h-7zM12 10h1v1h-1zM14 10h1v1h-1zM16 10h1v1h-1zM18 10h1v1h-1zM20 10h1v1h-1zM22 10h1v1h-1zM24 10h1v1h-1zM26 10h7v1h-7zM13 11h2v1h-2zM16 11h1v1h-1zM19 11h5v1h-5zM4 12h1v1h-1zM6 12h1v1h-1zM8 12h1v1h-1zM10 12h1v1h-1zM13 12h1v1h-1zM16 12h1v1h-1zM21 12h2v1h-2zM24 12h1v1h-1zM28 12h1v1h-1zM31 12h1v1h-1zM11 13h1v1h-1zM13 13h2v1h-2zM17 13h1v1h-1zM20 13h1v1h-1zM24 13h3v1h-3zM29 13h1v1h-1zM32 13h1v1h-1zM5 14h1v1h-1zM7 14h2v1h-2zM10 14h7v1h-7zM18 14h1v1h-1zM20 14h2v1h-2zM24 14h5v1h-5zM30 14h3v1h-3zM7 15h1v1h-1zM9 15h1v1h-1zM11 15h3v1h-3zM15 15h1v1h-1zM17 15h3v1h-3zM21 15h1v1h-1zM23 15h1v1h-1zM28 15h1v1h-1zM31 15h1v1h-1zM4 16h1v1h-1zM10 16h2v1h-2zM13 16h1v1h-1zM16 16h1v1h-1zM18 16h4v1h-4zM25 16h2v1h-2zM29 16h1v1h-1zM31 16h2v1h-2zM6 17h1v1h-1zM9 17h1v1h-1zM11 17h1v1h-1zM13 17h2v1h-2zM18 17h1v1h-1zM20 17h2v1h-2zM24 17h4v1h-4zM29 17h1v1h-1zM32 17h1v1h-1zM4 18h1v1h-1zM6 18h1v1h-1zM8 18h1v1h-1zM10 18h1v1h-1zM16 18h2v1h-2zM20 18h1v1h-1zM24 18h2v1h-2zM27 18h3v1h-3zM31 18h2v1h-2zM4 19h2v1h-2zM11 19h5v1h-5zM20 19h2v1h-2zM24 19h4v1h-4zM29 19h1v1h-1zM31 19h1v1h-1zM5 20h2v1h-2zM10 20h2v1h-2zM13 20h2v1h-2zM19 20h3v1h-3zM23 20h4v1h-4zM29 20h1v1h-1zM31 20h2v1h-2zM6 21h1v1h-1zM17 21h1v1h-1zM21 21h1v1h-1zM25 21h2v1h-2zM29 21h2v1h-2zM32 21h1v1h-1zM4 22h1v1h-1zM6 22h1v1h-1zM8 22h1v1h-1zM10 22h4v1h-4zM16 22h1v1h-1zM18 22h1v1h-1zM20 22h1v1h-1zM25 22h2v1h-2zM31 22h2v1h-2zM5 23h3v1h-3zM11 23h1v1h-1zM14 23h2v1h-2zM17 23h3v1h-3zM21 23h4v1h-4zM26 23h1v1h-1zM29 23h1v1h-1zM31 23h1v1h-1zM4 24h1v1h-1zM7 24h7v1h-7zM15 24h2v1h-2zM18 24h1v1h-1zM21 24h1v1h-1zM24 24h5v1h-5zM12 25h3v1h-3zM16 25h1v1h-1zM18 25h1v1h-1zM20 25h5v1h-5zM28 25h1v1h-1zM30 25h3v1h-3zM4 26h7v1h-7zM14 26h4v1h-4zM20 26h2v1h-2zM23 26h2v1h-2zM26 26h1v1h-1zM28 26h2v1h-2zM31 26h2v1h-2zM4 27h1v1h-1zM10 27h1v1h-1zM13 27h1v1h-1zM19 27h1v1h-1zM21 27h1v1h-1zM24 27h1v1h-1zM28 27h2v1h-2zM4 28h1v1h-1zM6 28h3v1h-3zM10 28h1v1h-1zM12 28h3v1h-3zM16 28h1v1h-1zM21 28h2v1h-2zM24 28h5v1h-5zM31 28h2v1h-2zM4 29h1v1h-1zM6 29h3v1h-3zM10 29h1v1h-1zM13 29h5v1h-5zM20 29h1v1h-1zM23 29h2v1h-2zM28 29h1v1h-1zM30 29h3v1h-3zM4 30h1v1h-1zM6 30h3v1h-3zM10 30h1v1h-1zM12 30h2v1h-2zM15 30h3v1h-3zM21 30h1v1h-1zM23 30h1v1h-1zM27 30h3v1h-3zM32 30h1v1h-1zM4 31h1v1h-1zM10 31h1v1h-1zM15 31h1v1h-1zM17 31h3v1h-3zM21 31h8v1h-8zM31 31h1v1h-1zM4 32h7v1h-7zM12 32h3v1h-3zM16 32h2v1h-2zM20 32h2v1h-2zM23 32h4v1h-4zM28 32h2v1h-2zM31 32h2v1h-2z"/></svg><figcaption><b>Scan to open on your phone</b><a href="https://rva-engine.pages.dev/app.html">rva-engine.pages.dev/app.html</a></figcaption></figure>
     <div class="cards">
       <article class="card" data-os="ios">
@@ -148,7 +119,7 @@
   <section id="windows" class="windows" aria-labelledby="win">
     <div>
       <h2 id="win">On a Windows PC</h2>
-      <p class="lede sm">The desktop app is the same RVA Engine in its own window. It works offline.</p>
+      <p class="lede sm">The same app in its own window, for offline use.</p>
       <a class="btn" href="https://github.com/amonrayford-ai/rva-engine/releases/latest" rel="noopener">Download for Windows (GitHub Releases)</a><p class="fine">Pick <b>RVA-Engine-&lt;version&gt;-portable.exe</b> (no install needed) or the <b>-setup.exe</b> installer &middot; Windows 10/11, 64-bit<br>This page was built with RVA-Engine-1.1.0-portable.exe (93 MB), SHA-256 <code>c05b496007b9ff1afb1f1bc6a6c15ca6c7be0e4207e4cdae99f4557e1920e7a5</code></p>
       <p class="fine">The download is not code-signed yet, so Windows SmartScreen may warn the first time. Choose <b>More info</b>, then <b>Run anyway</b>. On a Mac or Chromebook, use <a href="app.html">the web app</a>.</p>
     </div>
@@ -156,9 +127,10 @@
 </main>
 
 <footer class="foot">
-  <div class="footer-mark" aria-hidden="true"><span></span><span></span><span></span></div>
-  <p><b>What is real and what is sample.</b> Byrd Theatre and Altria Theater listings are copied from the venues&rsquo; own pages when each version is built, so check with the venue before you go. Pulse bus arrivals are GRTC&rsquo;s real-time predictions and need a connection. Other events, places, feeds, headcounts and the two local bus routes are illustrative sample content for Richmond. Sun and moon times are computed for Richmond. The RVA Engine is an independent project and is not affiliated with the City of Richmond, GRTC, the Byrd Theatre or Altria Theater.</p>
-  <p class="fine">Version 1.1.0 &middot; Made in Richmond, VA &middot; Molten-bronze hero after the metaball &ldquo;bell&rdquo; experiments of Ben F. Rayfield (MIT), reimplemented.</p>
+  <p><b>What is real and what is sample.</b> Byrd Theatre and Altria Theater listings are copied from the venues&rsquo; own pages when each version is built, so check with the venue before you go. Pulse bus arrivals are GRTC&rsquo;s real-time predictions and need a connection. Other events, places, feeds, headcounts and the two local bus routes are illustrative sample content for Richmond. Sun and moon times are computed for Richmond.</p>
+  <p class="fine">The RVA Engine is an independent project and is not affiliated with the City of Richmond, GRTC, the Byrd Theatre or Altria Theater.</p>
+  <p class="fine">Version 1.1.0 &middot; Made in Richmond, VA &middot; Skyline rendered in Blender.</p>
+  <p class="fine">Hero color field after Ben F. Rayfield&rsquo;s metaball &ldquo;bell&rdquo; experiments (MIT), reimplemented.</p>
 </footer>
 <script>window.RVA_CHIP=function(msg,label,fn){var o=document.querySelector('.rva-chip');if(o)o.remove();var c=document.createElement('div');c.className='rva-chip';c.setAttribute('role','status');var t=document.createElement('span');t.textContent=msg;var b=document.createElement('button');b.type='button';b.textContent=label;b.onclick=fn;var x=document.createElement('button');x.type='button';x.className='x';x.setAttribute('aria-label','Dismiss');x.textContent='✕';x.onclick=function(){c.remove();};c.appendChild(t);c.appendChild(b);c.appendChild(x);document.body.appendChild(c);};(function(){if(!('serviceWorker' in navigator)||!/^https?:$/.test(location.protocol))return;var asked=false;
 addEventListener('load',function(){navigator.serviceWorker.register('sw.js').then(function(reg){
@@ -177,10 +149,7 @@ navigator.serviceWorker.addEventListener('controllerchange',function(){if(asked)
 })();
 </script>
 <script>
-/* WS2 molten-bronze hero: a cut-down 2D metaball ("bell") field in raw WebGL1 (no three.js), rendered at <=160 px wide
-   and upscaled by CSS (DPR <= 1), mediump, 30 fps cap. Starts after load, pauses when off-screen or the tab is hidden,
-   never runs under prefers-reduced-motion or without WebGL (the static skyline picture and CSS glow stay). Fresh code;
-   the idea follows Ben F. Rayfield's MIT-licensed bell raymarch experiments. */
+/* Hidden visual layer: the static skyline remains the hero. Kept for reduced-motion and pause/resume behavior. */
 (function(){
   var cv=document.querySelector('.molten'),rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)');
   if(!cv||(rm&&rm.matches))return;
@@ -225,14 +194,12 @@ navigator.serviceWorker.addEventListener('controllerchange',function(){if(asked)
   if(document.readyState==='complete')start();else addEventListener('load',function(){setTimeout(start,0);});
 })();
 
-/* WS3 city pulse ribbon: one new 1 px column per second, colored by the sun's altitude over Richmond (fresh NOAA-style
-   approximation) with bronze bars for sample event density by hour. Each column steps the clock forward, so the strip
-   flows through day and night. Paused when off-screen or hidden; under reduced motion it draws one static day. */
+/* City pulse ribbon: one column per second, colored by the sun's altitude over Richmond. */
 (function(){
   var cv=document.getElementById('pulse');if(!cv||!cv.getContext)return;
   var ctx=cv.getContext('2d'),LAT=37.5407*Math.PI/180,LON=-77.436,H=24,W=0,step=0,t=0,timer=0,seen=true;
   var rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var DENS=[.15,.1,.05,.03,.02,.03,.08,.15,.2,.22,.25,.35,.45,.38,.3,.32,.4,.6,.8,.95,1,.85,.6,.3];   // sample data
+  var DENS=[.15,.1,.05,.03,.02,.03,.08,.15,.2,.22,.25,.35,.45,.38,.3,.32,.4,.6,.8,.95,1,.85,.6,.3];
   var fmt=null;try{fmt=new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',hour:'numeric',hourCycle:'h23'});}catch(e){}
   function hourRVA(ms){var d=new Date(ms);if(fmt){var h=parseInt(fmt.format(d),10);if(!isNaN(h))return h%24;}return d.getHours();}
   function alt(ms){var d=new Date(ms),y0=Date.UTC(d.getUTCFullYear(),0,1),doy=Math.floor((ms-y0)/864e5)+1,

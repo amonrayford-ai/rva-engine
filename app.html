@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'sha256-SyL4AKUoVHQEoZE6/7l8+daKu//VxrfKe6yr7Qa6ZoU=' 'sha256-DmxkFpi5mLiMJ4BdfDwMVphiXnh5sFXbIjK+F6GPs/c=' 'sha256-aNFCJTbjaToMnBmxj/1RbPJHKX+N3EIzcaO6Muy484o='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://rva-community.rva-engine.workers.dev; font-src 'self' data:; connect-src 'self' https://rva-engine-relay.rva-engine.workers.dev https://rva-community.rva-engine.workers.dev; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'sha256-/7TD1rtFWtF+ok3LvvSOOklERQYVN4BREF8ZdNSm8kI=' 'sha256-jkGwhCkmXB7uawBQJ83rsRGNQtTitQuTANzrW/kKPWE=' 'sha256-aNFCJTbjaToMnBmxj/1RbPJHKX+N3EIzcaO6Muy484o='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://rva-community.rva-engine.workers.dev; font-src 'self' data:; connect-src 'self' https://rva-engine-relay.rva-engine.workers.dev https://rva-community.rva-engine.workers.dev; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <title>The RVA Engine</title>
 <meta name="description" content="Richmond, VA in one pocket app: a live sun-and-moon city sky, a swipe deck of things to do tonight, a 3D board of eight neighborhoods, local feeds and everyday life tools.">
 <meta name="theme-color" content="#0B0A0E">
@@ -525,7 +525,29 @@ html[data-palette="grove"]{
 .community-actions{display:flex;gap:var(--sp-2);flex-wrap:wrap;margin-top:var(--sp-2)}
 .community-actions .btn{width:auto;flex:1 1 120px;margin-top:0}
 @media(max-width:380px){.community-tabs{grid-template-columns:repeat(3,minmax(0,1fr))}}
-`n/* Keep the seven Life tabs readable on a 430px phone. */`n#lifeTabs .tile-lb{font-size:9px;letter-spacing:0}`n
+.community-view{display:flex;flex-direction:column;gap:var(--sp-2)}
+.community-status-row{display:flex;align-items:center;justify-content:space-between;gap:var(--sp-2);min-height:20px;padding:0 var(--sp-1) var(--sp-1)}
+.community-status{font-size:var(--fs-2xs);font-weight:700;letter-spacing:0.2px;color:var(--dim-2);text-transform:none}
+.community-status:focus-visible{outline:2px solid var(--bronze-lt);outline-offset:2px;border-radius:2px}
+.community-refresh{font-size:var(--fs-2xs);color:var(--dim);white-space:nowrap}
+.community-error{display:flex;align-items:center;justify-content:space-between;gap:var(--sp-2);flex-wrap:wrap;padding:var(--sp-2);margin-bottom:var(--sp-2);border:1px solid rgba(232,169,104,0.2);border-radius:var(--r);background:rgba(255,255,255,0.035)}
+.community-error-copy{display:flex;flex-direction:column;gap:var(--sp-1);min-width:0;flex:1 1 220px;font-size:var(--fs-xs);line-height:1.45}
+.community-error-copy strong{font-size:var(--fs-xs);font-weight:800;color:var(--text)}
+.community-error-copy span{color:var(--dim)}
+.community-retry{flex:0 0 auto;width:auto;min-width:96px;min-height:48px;margin:0;padding:var(--sp-1) var(--sp-2)}
+.community-skeleton{display:grid;gap:var(--sp-2)}
+.community-skeleton-card{display:flex;flex-direction:column;gap:var(--sp-2);padding:var(--sp-2);border:1px solid rgba(255,255,255,0.07);border-radius:var(--r);background:rgba(255,255,255,0.03);animation:community-skeleton-pulse 1.6s ease-in-out infinite}
+.community-skeleton-top{display:flex;align-items:center;gap:var(--sp-2)}
+.community-skeleton-thumb{width:40px;height:40px;flex:0 0 auto;border-radius:var(--r-s);background:rgba(255,255,255,0.06)}
+.community-skeleton-lines{display:flex;flex-direction:column;gap:var(--sp-1);flex:1;min-width:0}
+.community-skeleton-line{display:block;height:8px;border-radius:4px;background:rgba(255,255,255,0.07)}
+.community-skeleton-line.medium{width:72%}
+.community-skeleton-line.short{width:48%}
+@keyframes community-skeleton-pulse{0%,100%{opacity:0.55}50%{opacity:1}}
+body.calm .community-skeleton-card{animation:none}
+@media(prefers-reduced-motion:reduce){.community-skeleton-card{animation:none}}
+/* Keep the seven Life tabs readable on a 430px phone. */
+#lifeTabs .tile-lb{font-size:9px;letter-spacing:0}
 /* ---------- PLAYLIST OF THE WEEK (8pt scale) ---------- */
 .song-week{display:grid;gap:var(--sp-2);margin-bottom:var(--sp-3)}
 .song-card{position:relative;display:flex;align-items:center;gap:var(--sp-3);width:100%;min-height:64px;padding:var(--sp-2) var(--sp-3);border:1px solid color-mix(in srgb,var(--song) 55%,transparent);border-radius:16px;background:linear-gradient(120deg,color-mix(in srgb,var(--song) 34%,transparent),rgba(10,8,7,.78));color:var(--text);text-align:left;box-shadow:0 8px 24px rgba(0,0,0,.32),inset 0 1px 0 rgba(255,255,255,.14);transition:transform .12s cubic-bezier(.34,1.56,.64,1),border-color .15s;overflow:hidden}
@@ -786,6 +808,21 @@ html[data-palette="grove"]{
 .tile.active{background:var(--bronze-lt)!important;background-image:none!important;color:#1A0F0A!important;border-color:transparent!important}
 .tile.active .tile-lb{color:#1A0F0A}
 .ev-art{background:radial-gradient(circle at 50% 45%,#3a2418,#140d09 70%)!important;background-image:radial-gradient(circle at 50% 45%,#3a2418,#140d09 70%)!important}
+
+.home-tonight{margin:8px 0 16px}
+.home-tonight-head{align-items:baseline;margin-bottom:8px}
+.home-tonight-head h2{font-size:18px;font-weight:750;letter-spacing:0;margin:0;color:var(--text)}
+.home-more{min-height:48px;padding:0 8px;color:var(--bronze-lt);font-size:11px;font-weight:700;background:none;border:0}
+.home-more:active{opacity:.65}
+.home-rail{display:flex;gap:8px;overflow-x:auto;padding:2px 0 4px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.home-rail::-webkit-scrollbar{display:none}
+.home-event{flex:0 0 176px;min-height:116px;display:flex;flex-direction:column;align-items:flex-start;gap:4px;padding:12px;text-align:left;background:rgba(24,16,11,.92);border:1px solid rgba(232,169,104,.14);border-radius:16px;color:var(--text);box-shadow:0 6px 16px rgba(0,0,0,.2)}
+.home-event:active{transform:scale(.98)}
+.home-event-ic{width:32px;height:32px;display:flex;align-items:center;justify-content:center;font-size:24px;margin-bottom:2px}
+.home-event-ic img.i3d{width:32px;height:32px}
+.home-event-name{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:13px;font-weight:750;line-height:1.2}
+.home-event-meta{display:block;color:var(--dim-2);font-size:10px;line-height:1.3;max-height:2.6em;overflow:hidden}
+@media (prefers-reduced-motion:reduce){.home-event{transition:none}}
 /* 3D icons (Blender renders swapped in for emoji by icons.js). Sizes come from the --ic-* scale in styles.css:
    --ic-s 18 inline in labels/pills · --ic-m 24 tiles · --ic-l 28 dock, list rows, slots · --ic-xl 40 feature heads. */
 img.i3d{width:1.3em;height:1.3em;vertical-align:-0.3em;object-fit:contain;pointer-events:none;-webkit-user-drag:none}
@@ -2317,6 +2354,7 @@ const RVA = (function(){
      boot and programmatic changes use replaceState. The URL is never changed here: the fragment is reserved for
      #plan= share links (SN5). */
   T.scroll={};T.q={feeds:'',mine:''};T.qTimer={};T.explore=new Set();T.sharedPlan=null;
+  T.communityFetched=false;T.communityLoading=false;T.communityStatus='idle';T.communityError=false;
   const SCREENS=['home','swipe','map','feeds','life'];
   const subOf=scr=>scr==='feeds'?S.feedTab:scr==='life'?S.lifeTab:scr==='map'?(T.focusSector==null?'city':'h'+T.focusSector):'';
   const navState=()=>({rva:1,s:S.screen,sub:subOf(S.screen),m:sheetOpen()?'settings':''});
@@ -2395,6 +2433,18 @@ const RVA = (function(){
     if(g!==lastSkyBg){lastSkyBg=g;$('home').style.background=g;}
     if(window.RVA_I3D&&RVA_I3D.setSky)RVA_I3D.setSky(night);
   }
+  function homeTonightHTML(){
+    const list=EVENTS.filter(e=>!ended(e)).slice(0,4);
+    if(!list.length)return '';
+    return `<section class="home-tonight" aria-label="Tonight in Richmond">
+      <div class="row between home-tonight-head"><h2>Tonight</h2><button type="button" class="home-more" data-act="go" data-arg="swipe">See all</button></div>
+      <div class="home-rail">${list.map(e=>`<button type="button" class="home-event" data-act="go" data-arg="swipe" aria-label="Open ${esc(e.name)} in the swipe deck">
+        <span class="home-event-ic" aria-hidden="true">${ic(e.art)}</span>
+        <span class="home-event-name">${esc(e.name)}</span>
+        <span class="home-event-meta">${esc(e.meta)}</span>
+      </button>`).join('')}</div>
+    </section>`;
+  }
   function renderHome(){
     const now=new Date(), sun=sunTimes(now), moon=moonInfo(now);
     const yes=S.saved.filter(s=>s.type==='yes'), maybe=S.saved.filter(s=>s.type==='maybe');
@@ -2416,6 +2466,7 @@ const RVA = (function(){
             <div class="stat"><div class="v"><span aria-hidden="true">${moon.sign.slice(0,3)}</span><span class="sr-only">${moon.sign}</span></div><div class="k">Moon sign</div></div>
           </div>
         </div>
+        ${homeTonightHTML()}
         <div class="card accent">
           <div class="card-label">Cosmic Forecast</div>
           <div class="frac">Moon in ${moon.sign}</div>
@@ -3632,9 +3683,88 @@ const RVA = (function(){
   let C=communityLoad();
   function communitySave(){try{if(store)store.setItem(COMMUNITY_KEY,JSON.stringify(C));}catch(e){toast('Storage is full; this post stays for this session.');}}
   const communityApi=()=>{const u=window.RVA_COMMUNITY_URL;return typeof u==='string'&&/^https:\/\/[^\s]+$/.test(u)?u:null;};
-  async function communityPull(){
+  const communityCached=()=>Array.isArray(C.posts)&&C.posts.length>0;
+  function communityStatusText(){
+    if(T.communityError)return communityCached()?'Cached feed':'Feed unavailable';
+    if(T.communityLoading)return communityCached()?'Cached feed':'Community feed';
+    if(T.communityStatus==='cached'||(T.communityStatus==='idle'&&communityCached()))return 'Cached feed';
+    return 'Community feed';
+  }
+  function communityStatusRow(){
+    return `<div class="community-status-row">
+      <span class="community-status" id="communityStatus" role="status" aria-live="polite" tabindex="-1">${communityStatusText()}</span>
+      ${T.communityLoading?`<span class="community-refresh" id="communityRefresh" aria-hidden="true">${communityCached()?'Refreshing…':'Loading…'}</span>`:''}
+    </div>`;
+  }
+  function communityErrorHTML(){
+    if(!T.communityError)return '';
+    return `<div class="community-error" id="communityError" role="alert">
+      <div class="community-error-copy"><strong>Community feed didn't load.</strong><span>${communityCached()?'Showing saved posts. Check your connection and retry.':'Check your connection and try again.'}</span></div>
+      <button type="button" class="btn ghost sm community-retry" data-act="communityRetry">Retry</button>
+    </div>`;
+  }
+  function communitySkeletonHTML(){
+    return `<div class="community-skeleton" role="status" aria-live="polite">
+      <span class="vh">Loading community posts.</span>
+      ${[0,1,2].map(()=>`<div class="community-skeleton-card" aria-hidden="true">
+        <div class="community-skeleton-top"><span class="community-skeleton-thumb"></span><span class="community-skeleton-lines"><span class="community-skeleton-line medium"></span><span class="community-skeleton-line short"></span></span></div>
+        <span class="community-skeleton-line"></span><span class="community-skeleton-line medium"></span>
+      </div>`).join('')}
+    </div>`;
+  }
+  function communitySectionBody(tab){
+    const body={
+      whats:renderCommunityWhats,artist:()=>renderCommunityKind('artist','Artist of the Day','Share a game, a song, a painting, a build. Support the work; no dislike count.'),
+      outfit:()=>renderCommunityKind('outfit','Outfit of the Day','Post today’s fit. One photo, one caption, no ratings.'),
+      fact:()=>renderCommunityKind('fact','Fact of the Day','A small, checkable piece of Richmond history. Support the ones worth keeping.'),
+      plate:()=>renderCommunityKind('plate','Plate of the Day','What is on the table today? Support the plate you would order.'),
+    }[tab]||renderCommunityWhats;
+    return body();
+  }
+  function communityView(content){
+    return `<div class="community-view" id="communityView" aria-busy="${T.communityLoading?'true':'false'}">${communityStatusRow()}${communityErrorHTML()}<div id="communityContent">${content||''}</div></div>`;
+  }
+  function updateCommunityView(refreshContent,forceContent){
+    const view=$('communityView');if(!view)return;
+    view.setAttribute('aria-busy',T.communityLoading?'true':'false');
+    const status=$('communityStatus');if(status)status.textContent=communityStatusText();
+    const refresh=$('communityRefresh');
+    if(T.communityLoading){if(!refresh){const row=view.querySelector('.community-status-row');if(row)row.insertAdjacentHTML('beforeend','<span class="community-refresh" id="communityRefresh" aria-hidden="true"></span>');}const r=$('communityRefresh');if(r)r.textContent=communityCached()?'Refreshing…':'Loading…';}
+    else if(refresh)refresh.remove();
+    const err=$('communityError');if(err)err.remove();
+    if(T.communityError){const statusRow=view.querySelector('.community-status-row');if(statusRow)statusRow.insertAdjacentHTML('afterend',communityErrorHTML());}
+    if(refreshContent){
+      const content=$('communityContent');if(content){
+        if(forceContent||!communityCached()){
+          if(T.communityLoading)content.innerHTML=communitySkeletonHTML();
+          else if(T.communityError)content.innerHTML='';
+          else content.innerHTML=communitySectionBody(T.communityTab||'whats');
+        }else if(!T.communityLoading&&!T.communityError&&T.communityTab&&T.communityTab!=='whats'){
+          const list=$('communityCardList');
+          if(list)keepFocus(()=>{list.innerHTML=communityCardListHTML(T.communityTab);});
+        }
+      }
+    }
+  }
+  async function communityPull(opts){
     const api=communityApi();if(!api)return;
-    try{const r=await fetch(api+'/community/feed',{headers:{Accept:'application/json'}});if(!r.ok)return;const j=await r.json();if(Array.isArray(j.items)){C.posts=j.items.map(x=>({id:x.id,kind:x.kind,title:x.title,body:x.body,author:x.author,source:x.source||'',image_url:x.image_url?(x.image_url.startsWith('/')?api+x.image_url:x.image_url):'',em:{event:'📣',artist:'',outfit:'',fact:'',plate:''}[x.kind]||'',supports:Number(x.supports||0),status:'approved'}));communitySave();if(S.lifeTab==='community')renderLife();}}catch(e){}
+    if(T.communityLoading)return;
+    const hadCache=communityCached();
+    T.communityLoading=true;T.communityError=false;T.communityStatus=hadCache?'cached':'loading';
+    if(!opts||!opts.fromRender){
+      if(S.lifeTab==='community')updateCommunityView(true,!hadCache);
+    }
+    try{
+      const r=await fetch(api+'/community/feed',{headers:{Accept:'application/json'}});
+      if(!r.ok)throw new Error('feed unavailable');
+      const j=await r.json();
+      if(!Array.isArray(j.items))throw new Error('feed malformed');
+      C.posts=j.items.map(x=>({id:x.id,kind:x.kind,title:x.title,body:x.body,author:x.author,source:x.source||'',image_url:x.image_url?(x.image_url.startsWith('/')?api+x.image_url:x.image_url):'',em:{event:'📣',artist:'',outfit:'',fact:'',plate:''}[x.kind]||'',supports:Number(x.supports||0),status:'approved'}));
+      communitySave();T.communityLoading=false;T.communityError=false;T.communityStatus='ready';
+    }catch(e){
+      T.communityLoading=false;T.communityError=true;T.communityStatus=hadCache?'cached':'error';
+    }
+    if(S.lifeTab==='community')updateCommunityView(true,!hadCache);
   }
   async function uploadCommunityPhoto(){
     const api=communityApi();if(!api||!T.communityPhoto)return '';
@@ -3649,7 +3779,7 @@ const RVA = (function(){
   function communityAll(kind){return COMMUNITY_SEED.filter(p=>p.kind===kind).concat(C.posts.filter(p=>p.kind===kind&&p.status==='approved'));}
   function communityTabs(){return `<div class="community-tabs" role="tablist" aria-label="Community sections">${COMMUNITY_TABS.map(t=>`<button type="button" class="tile${T.communityTab===t.id?' active':''}" role="tab" aria-selected="${T.communityTab===t.id}" data-act="communityTab" data-arg="${t.id}"><span class="tile-ic" aria-hidden="true">${ic(t.ic)}</span><span class="tile-lb">${t.label}</span></button>`).join('')}</div>`;}
   function communityPhotoHTML(){return T.communityPhoto?`<img class="community-photo" src="${T.communityPhoto}" alt="Selected photo preview">`:'';}
-  function communityCards(kind){
+  function communityCardListHTML(kind){
     const list=communityAll(kind);
     if(!list.length)return '<div class="empty">Nothing shared here yet. Be the first.</div>';
     return list.map(p=>{const key=p.kind+':'+p.id,on=communitySupported(key),n=communityCount(p);return `<div class="card community-card">
@@ -3663,20 +3793,19 @@ const RVA = (function(){
         <button type="button" class="btn sm ghost" data-act="sharePost" data-arg="${esc(key)}">Share</button>
       </div></div>`;}).join('');
   }
+  function communityCards(kind){return `<div class="community-card-list" id="communityCardList">${communityCardListHTML(kind)}</div>`;}
   function pendingHTML(){
     if(!C.submissions.length)return '';
     return `<div class="card"><div class="card-label">Your submissions</div>${C.submissions.slice(0,8).map(s=>`<div class="list-item"><div class="em" aria-hidden="true">${ic(s.em||'⏳')}</div><div class="grow"><div class="t">${esc(s.title)}</div><div class="m">${esc(s.kind)} · ${esc(s.status||'pending review')}</div></div></div>`).join('')}</div>`;
   }
   function renderCommunity(){
-    if(communityApi()&&!T.communityFetched){T.communityFetched=true;communityPull();}
+    if(communityApi()&&!T.communityFetched){
+      T.communityFetched=true;T.communityError=false;T.communityStatus=communityCached()?'cached':'loading';
+      communityPull({fromRender:true});
+    }
     const tab=T.communityTab||'whats';
-    const body={
-      whats:renderCommunityWhats,artist:()=>renderCommunityKind('artist','Artist of the Day','Share a game, a song, a painting, a build. Support the work; no dislike count.'),
-      outfit:()=>renderCommunityKind('outfit','Outfit of the Day','Post today’s fit. One photo, one caption, no ratings.'),
-      fact:()=>renderCommunityKind('fact','Fact of the Day','A small, checkable piece of Richmond history. Support the ones worth keeping.'),
-      plate:()=>renderCommunityKind('plate','Plate of the Day','What is on the table today? Support the plate you would order.'),
-    }[tab]||renderCommunityWhats;
-    return `${communityTabs()}${body()}${pendingHTML()}`;
+    const content=(T.communityLoading&&!communityCached())?communitySkeletonHTML():(!T.communityLoading&&T.communityError&&!communityCached())?'':communitySectionBody(tab);
+    return `${communityTabs()}${communityView(content)}${pendingHTML()}`;
   }
   function renderCommunityWhats(){
     return `<div class="card accent"><div class="card-label">What's Going On Richmond</div><div class="den">Found something? Add it. Flyers and events go to a review queue before they appear publicly.</div></div>
@@ -3834,6 +3963,12 @@ const RVA = (function(){
     modApprove:a=>modAct(a,'approved'),
     modReject:a=>modAct(a,'rejected'),
     communityTab:a=>{if(!COMMUNITY_TABS.some(t=>t.id===a))return;T.communityTab=a;renderLife();const focusTab=()=>{const n=document.querySelector(`.community-tabs [data-act=communityTab][data-arg="${CSS.escape(a)}"]`);if(n)n.focus({preventScroll:true});};focusTab();setTimeout(focusTab,0);setTimeout(focusTab,30);},
+    communityRetry:()=>{
+      if(T.communityLoading)return;
+      communityPull();
+      const status=$('communityStatus');
+      if(status)status.focus({preventScroll:true});
+    },
     postCommunity:a=>postCommunity(a),
     support:a=>support(a),
     sharePost:a=>{const [kind,id]=String(a).split(':');shareCommunity(kind,id);},
@@ -4061,7 +4196,7 @@ const RVA = (function(){
   }}).observe(root,{childList:true,subtree:true,characterData:true});
 })();
 </script>
-<script>window.RVA_VERSION="1.1.0";window.RVA_BUILD="87695fb791";window.RVA_APP_URL="https://rva-engine.pages.dev/app.html";window.RVA_FEED_URL="https://rva-engine-relay.rva-engine.workers.dev";window.RVA_COMMUNITY_URL="https://rva-community.rva-engine.workers.dev";window.RVA_CHIP=function(msg,label,fn){var o=document.querySelector('.rva-chip');if(o)o.remove();var c=document.createElement('div');c.className='rva-chip';c.setAttribute('role','status');var t=document.createElement('span');t.textContent=msg;var b=document.createElement('button');b.type='button';b.textContent=label;b.onclick=fn;var x=document.createElement('button');x.type='button';x.className='x';x.setAttribute('aria-label','Dismiss');x.textContent='✕';x.onclick=function(){c.remove();};c.appendChild(t);c.appendChild(b);c.appendChild(x);document.body.appendChild(c);};(function(){if(!('serviceWorker' in navigator)||!/^https?:$/.test(location.protocol))return;var asked=false;
+<script>window.RVA_VERSION="1.1.0";window.RVA_BUILD="cbd18a7abc";window.RVA_APP_URL="https://rva-engine.pages.dev/app.html";window.RVA_FEED_URL="https://rva-engine-relay.rva-engine.workers.dev";window.RVA_COMMUNITY_URL="https://rva-community.rva-engine.workers.dev";window.RVA_CHIP=function(msg,label,fn){var o=document.querySelector('.rva-chip');if(o)o.remove();var c=document.createElement('div');c.className='rva-chip';c.setAttribute('role','status');var t=document.createElement('span');t.textContent=msg;var b=document.createElement('button');b.type='button';b.textContent=label;b.onclick=fn;var x=document.createElement('button');x.type='button';x.className='x';x.setAttribute('aria-label','Dismiss');x.textContent='✕';x.onclick=function(){c.remove();};c.appendChild(t);c.appendChild(b);c.appendChild(x);document.body.appendChild(c);};(function(){if(!('serviceWorker' in navigator)||!/^https?:$/.test(location.protocol))return;var asked=false;
 addEventListener('load',function(){navigator.serviceWorker.register('sw.js').then(function(reg){
 function offer(w){if(!w||!navigator.serviceWorker.controller)return;window.RVA_CHIP&&RVA_CHIP('A new version is ready','Update',function(){asked=true;w.postMessage('skipWaiting');});}
 offer(reg.waiting);reg.addEventListener('updatefound',function(){var w=reg.installing;w&&w.addEventListener('statechange',function(){if(w.state==='installed')offer(w);});});
