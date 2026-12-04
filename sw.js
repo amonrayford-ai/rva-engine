@@ -5,24 +5,24 @@
    install the new worker copies every file whose hash is unchanged out of the previous cache, so a deploy only
    re-downloads what changed (three.js and the images usually stay put). GitHub Pages ignores _headers, so the
    worker has to do this itself. */
-const VERSION = '1.1.0-d285b96f95';
+const VERSION = '1.2.0-beta-012498c078';
 const CACHE = 'rva-engine-' + VERSION;
 const FILES = [
  {
   "u": "./",
-  "h": "b59efae0d3c8"
+  "h": "3b29a8304aa5"
  },
  {
   "u": "index.html",
-  "h": "b59efae0d3c8"
+  "h": "3b29a8304aa5"
  },
  {
   "u": "app.html",
-  "h": "a2dec020bc21"
+  "h": "66f039cb02c9"
  },
  {
   "u": "site.css",
-  "h": "b7182f5512ec"
+  "h": "180524192494"
  },
  {
   "u": "vendor/three-0.149.0.min.js",
@@ -30,7 +30,7 @@ const FILES = [
  },
  {
   "u": "manifest.webmanifest",
-  "h": "1ef35ed49ef7"
+  "h": "bbdd9070a01e"
  },
  {
   "u": "favicon.ico",
@@ -118,23 +118,23 @@ const FILES = [
  },
  {
   "u": "img/shot-feeds.webp",
-  "h": "8ee3dff5e571"
+  "h": "29adc2de226e"
  },
  {
   "u": "img/shot-home.webp",
-  "h": "fdbc429cc4a2"
+  "h": "ef5ede77a7fa"
  },
  {
   "u": "img/shot-life.webp",
-  "h": "41667b852438"
+  "h": "435a5f294460"
  },
  {
   "u": "img/shot-map.webp",
-  "h": "e83001735b97"
+  "h": "3d859b5e0c09"
  },
  {
   "u": "img/shot-swipe.webp",
-  "h": "925520b7d12e"
+  "h": "e1882b2ed265"
  },
  {
   "u": "img/skyline-day-1600.webp",

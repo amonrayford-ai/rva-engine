@@ -8,9 +8,9 @@
  "start_url": "./app.html",
  "scope": "./",
  "display": "standalone",
- "orientation": "portrait",
- "background_color": "#0B0A0E",
- "theme_color": "#0B0A0E",
+ "orientation": "any",
+ "background_color": "#09090B",
+ "theme_color": "#09090B",
  "categories": [
   "lifestyle",
   "travel",
