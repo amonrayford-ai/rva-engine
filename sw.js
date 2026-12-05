@@ -5,7 +5,7 @@
    install the new worker copies every file whose hash is unchanged out of the previous cache, so a deploy only
    re-downloads what changed (three.js and the images usually stay put). GitHub Pages ignores _headers, so the
    worker has to do this itself. */
-const VERSION = '2.1.0-skyglass-9286bbdf00';
+const VERSION = '2.1.1-skyglass-bb47fff742';
 const CACHE = 'rva-engine-' + VERSION;
 const FILES = [
  {
@@ -18,7 +18,7 @@ const FILES = [
  },
  {
   "u": "app.html",
-  "h": "9286bbdf0046"
+  "h": "bb47fff74296"
  },
  {
   "u": "explore.html",
@@ -145,16 +145,40 @@ const FILES = [
   "h": "6c7a48086084"
  },
  {
+  "u": "img/art-swipe-brewery.webp",
+  "h": "8d8f47da2e49"
+ },
+ {
   "u": "img/art-swipe-cinema.webp",
   "h": "3cf54141830b"
+ },
+ {
+  "u": "img/art-swipe-coffee.webp",
+  "h": "bdcbdde2d642"
+ },
+ {
+  "u": "img/art-swipe-comedy.webp",
+  "h": "2c4e2de11274"
  },
  {
   "u": "img/art-swipe-editorial.webp",
   "h": "e660a6504268"
  },
  {
+  "u": "img/art-swipe-family.webp",
+  "h": "3d6d32def319"
+ },
+ {
+  "u": "img/art-swipe-festival.webp",
+  "h": "3121729fdf94"
+ },
+ {
   "u": "img/art-swipe-food.webp",
   "h": "042cce29d612"
+ },
+ {
+  "u": "img/art-swipe-jazz.webp",
+  "h": "21a0f5a3979a"
  },
  {
   "u": "img/art-swipe-lights.webp",
@@ -179,6 +203,14 @@ const FILES = [
  {
   "u": "img/art-swipe-sports.webp",
   "h": "07653b34c02d"
+ },
+ {
+  "u": "img/art-swipe-wellness.webp",
+  "h": "61e4317af61f"
+ },
+ {
+  "u": "img/art-swipe-workshop.webp",
+  "h": "6b678da3b824"
  },
  {
   "u": "img/playlist/wk-golden.jpg",

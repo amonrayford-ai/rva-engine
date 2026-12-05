@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'sha256-JA8MH7HVSvU+f9+bXyznLWASYxpDjaYTc48YFl8kCvs=' 'sha256-uhePwkSj20kURL1XegT1GhTF3Hhomzlef0p8a0VsFDo=' 'sha256-nmkykzQ72FnkVFbDBo6ijWcCsj8tJTsHoMJx9fG4kXA='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net; img-src 'self' data: blob: https://rva-community.rva-engine.workers.dev https://server.arcgisonline.com; font-src 'self' data: https://fonts.gstatic.com; connect-src 'self' https://rva-engine-relay.rva-engine.workers.dev https://rva-community.rva-engine.workers.dev; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'sha256-Ngd4JA09K0R7Cc9LDFzfybST9K0VhDH0Ntq1hIKd6yE=' 'sha256-uhePwkSj20kURL1XegT1GhTF3Hhomzlef0p8a0VsFDo=' 'sha256-NGdG+cqSkYo/c9i0OyGbkQBTE8xwy9aow4erIezPRPU='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net; img-src 'self' data: blob: https://rva-community.rva-engine.workers.dev https://server.arcgisonline.com; font-src 'self' data: https://fonts.gstatic.com; connect-src 'self' https://rva-engine-relay.rva-engine.workers.dev https://rva-community.rva-engine.workers.dev; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <title>The RVA Engine</title>
 <meta name="description" content="Richmond, VA in one pocket app: a live sun-and-moon city sky, a swipe deck of things to do tonight, a 3D board of eight neighborhoods, local feeds and everyday life tools.">
 <meta name="theme-color" content="#09142B" id="metaThemeColor">
@@ -1506,7 +1506,7 @@ const RVA = (function(){
   const store=(()=>{try{const ls=window.localStorage,k='__rva_probe';ls.setItem(k,'1');ls.removeItem(k);return ls;}catch(e){return null;}})();
   let storeState=store?'ok':'off';   // 'ok' | 'partial' (some photos only in this session) | 'off'
   const T={busy:false, flashIdx:0, focusSector:null, mapView:'3d', resetArmed:false, spinNext:false, transitTimer:null,
-    recovered:false, storeWarned:false, unsavedPhotos:new Set(), watchType:0, deckGen:0, dragging:false, saveSeq:0, endedSaves:0, foodArea:'All',
+    recovered:false, storeWarned:false, unsavedPhotos:new Set(), watchType:0, deckGen:0, deckArt:new Map(), dragging:false, saveSeq:0, endedSaves:0, foodArea:'All',
     passFanned:false, passTop:0};
   /* Capture-phase image fallback (strict CSP forbids inline onerror= attributes). */
   document.addEventListener('error',e=>{
@@ -3342,6 +3342,7 @@ const RVA = (function(){
     if(!q){q=base;q.sort((a,b)=>(decided.has(a.id)-decided.has(b.id))||(scoreOf(b)-scoreOf(a))||idCmp(a,b));}
     q.splice(Math.min(4,q.length),0,GOLDEN);
     QUEUE=q;swipeIdx=0;T.deckGen++;   // a swipe still flying out from the old deck must not advance this one (JS-6)
+    assignDeckArt(QUEUE);
   }
   function renderFilters(){
     tileRow('filterRow',FILTERS,S.filter,'filter',{cls:'chip'});
@@ -3391,41 +3392,106 @@ const RVA = (function(){
       timeLine:tmMatch?tmMatch[1].toUpperCase():'CURATED'
     };
   }
+  const HOOD_ART={
+    'the fan':'img/hood-the-fan.webp',
+    'carytown':'img/hood-the-fan.webp',
+    'museum district':'img/hood-museum-district.webp',
+    "scott's addition":'img/hood-scotts-addition.webp',
+    'scotts addition':'img/hood-scotts-addition.webp',
+    'downtown':'img/hood-downtown.webp',
+    'church hill':'img/hood-church-hill.webp',
+    'manchester':'img/hood-manchester.webp',
+    'shockoe bottom':'img/hood-shockoe-bottom.webp',
+    'shockoe':'img/hood-shockoe-bottom.webp',
+    'northside':'img/hood-northside.webp',
+    'lakeside':'img/hood-northside.webp'
+  };
+  function hoodArtForArea(area){
+    const key=String(area||'').trim().toLowerCase();
+    return HOOD_ART[key]||'';
+  }
+  function safeEventImage(ev){
+    const raw=ev&&typeof ev.image==='string'?ev.image.trim():'';
+    if(!raw)return '';
+    if(/^img\/[a-z0-9._\/-]+\.(webp|png|jpe?g|avif)$/i.test(raw))return raw;
+    if(/^https:\/\/rva-community\.rva-engine\.workers\.dev\/[^\s"'<>]+$/i.test(raw))return raw;
+    if(/^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+/=]+$/i.test(raw))return raw;
+    if(/^blob:[^\s"'<>]+$/i.test(raw))return raw;
+    return '';
+  }
+  const CAT_ART_POOL={
+    outdoors:['img/art-swipe-river.webp','img/art-swipe-lights.webp','img/art-swipe-sports.webp','img/art-swipe-wellness.webp','img/art-swipe-festival.webp','img/art-swipe-market.webp'],
+    music:['img/art-swipe-music.webp','img/art-swipe-jazz.webp','img/art-swipe-nightlife.webp','img/art-swipe-comedy.webp','img/art-swipe-festival.webp','img/art-swipe-brewery.webp'],
+    food:['img/art-swipe-food.webp','img/art-swipe-brewery.webp','img/art-swipe-coffee.webp','img/art-swipe-market.webp','img/art-swipe-festival.webp','img/art-swipe-nightlife.webp'],
+    arts:['img/art-swipe-arts.webp','img/art-swipe-cinema.webp','img/art-swipe-workshop.webp','img/art-swipe-comedy.webp','img/art-swipe-family.webp','img/art-swipe-coffee.webp']
+  };
+  function swipeArtPool(ev){
+    if(!ev||ev.golden||ev.id==='golden')return ['img/art-swipe-editorial.webp'];
+    const cat=String(ev.cat||'arts').toLowerCase();
+    const tags=(ev.tags||[]).map(t=>String(t).toLowerCase());
+    const hay=[ev.name||'',ev.meta||'',tags.join(' ')].join(' ').toLowerCase();
+    const out=[], seen=new Set();
+    const push=u=>{if(u&&!seen.has(u)){seen.add(u);out.push(u);}};
+    if(/comedy|improv|stand-?up|laugh|open mic/.test(hay))push('img/art-swipe-comedy.webp');
+    if(/jazz|acoustic|vinyl|blues|folk|quartet|symphony|choir|orchestra|classical|chamber|carols|holiday pops/.test(hay))push('img/art-swipe-jazz.webp');
+    if(/brew|taproom|beer|cidery|trivia|pint|mead|ale|lager|hard cider/.test(hay))push('img/art-swipe-brewery.webp');
+    if(/coffee|cafe|book|author|poetry|reading|tea|literary|story/.test(hay))push('img/art-swipe-coffee.webp');
+    if(/workshop|pottery|ceramic|class|paint|craft|studio|knit|printmaking|floral|wreath|diy|make\b/.test(hay))push('img/art-swipe-workshop.webp');
+    if(/family|kid|children|youth|santa|carousel|science museum|maymont|zoo|toddler|all ages|tacky light/.test(hay))push('img/art-swipe-family.webp');
+    if(/festival|parade|illuminates|tree lighting|block party|street fair|celebration/.test(hay))push('img/art-swipe-festival.webp');
+    if(/wellness|yoga|meditation|breath|pilates|mindful|sunrise|stroll|bird|nature walk|5k|run\b/.test(hay))push('img/art-swipe-wellness.webp');
+    if(/film|cinema|movie|byrd|screening/.test(hay))push('img/art-swipe-cinema.webp');
+    if(/nightlife|dance|late night|dj\b|club|cocktail|burlesque/.test(hay))push('img/art-swipe-nightlife.webp');
+    if(/market|bizarre bazaar|vendor|fair\b/.test(hay))push('img/art-swipe-market.webp');
+    if(/lights|gardenfest|illuminat/.test(hay))push('img/art-swipe-lights.webp');
+    if(/sports|basketball|tennis|bike|trail|paddle|kayak|climb/.test(hay))push('img/art-swipe-sports.webp');
+    (CAT_ART_POOL[cat]||CAT_ART_POOL.arts).forEach(push);
+    push(hoodArtForArea(ev.area));
+    CAT_ART_POOL.arts.forEach(push);
+    return out;
+  }
+  function assignDeckArt(list){
+    const map=new Map(), recent=[];
+    (list||[]).forEach(item=>{
+      if(!item)return;
+      let chosen='';
+      if(item.golden||item.id==='golden'){
+        chosen='img/art-swipe-editorial.webp';
+      }else{
+        const custom=safeEventImage(item);
+        if(custom){
+          chosen=custom;
+        }else{
+          const pool=swipeArtPool(item);
+          chosen=pool.find(u=>!recent.includes(u));
+          if(!chosen){
+            let bestIdx=-1;
+            pool.forEach(u=>{const ri=recent.indexOf(u);if(ri!==-1&&(bestIdx===-1||ri<bestIdx)){bestIdx=ri;chosen=u;}});
+            if(!chosen)chosen=pool[0]||'img/art-swipe-arts.webp';
+          }
+        }
+      }
+      if(item.id!==undefined)map.set(item.id,chosen);
+      recent.push(chosen);
+      if(recent.length>4)recent.shift();
+    });
+    T.deckArt=map;
+  }
   function swipeArtwork(ev){
     if(!ev||ev.golden||ev.id==='golden')return 'img/art-swipe-editorial.webp';
-    const cat=(ev.cat||'').toLowerCase();
-    const tags=new Set((ev.tags||[]).map(t=>String(t).toLowerCase()));
-    const name=(ev.name||'').toLowerCase();
-    if(cat==='outdoors'){
-      if(tags.has('lights')||tags.has('holiday')||name.includes('lights')||name.includes('gardenfest')){
-        return (tags.has('market')||tags.has('parade')||tags.has('crafts'))
-          ?'img/art-swipe-market.webp':'img/art-swipe-lights.webp';
-      }
-      if(tags.has('sports')||tags.has('run')||tags.has('bike')||name.includes('basketball')||name.includes('tennis'))
-        return 'img/art-swipe-sports.webp';
-      return 'img/art-swipe-river.webp';
-    }
-    if(cat==='music'){
-      return (tags.has('nightlife')||tags.has('dance')||tags.has('late night'))
-        ?'img/art-swipe-nightlife.webp':'img/art-swipe-music.webp';
-    }
-    if(cat==='food'){
-      return (tags.has('market')||tags.has('crafts'))
-        ?'img/art-swipe-market.webp':'img/art-swipe-food.webp';
-    }
-    if(cat==='arts'){
-      if(tags.has('film')||name.includes('cinema')||name.includes('byrd'))return 'img/art-swipe-cinema.webp';
-      if(tags.has('market')||name.includes('bizarre bazaar'))return 'img/art-swipe-market.webp';
-      return 'img/art-swipe-arts.webp';
-    }
-    return 'img/art-swipe-arts.webp';
+    const custom=safeEventImage(ev);
+    if(custom)return custom;
+    if(T&&T.deckArt&&T.deckArt.has(ev.id))return T.deckArt.get(ev.id);
+    return swipeArtPool(ev)[0]||'img/art-swipe-arts.webp';
   }
   function swipeFallback(ev){
     if(!ev||ev.golden||ev.id==='golden')return 'img/art-swipe-lights.webp';
-    const cat=(ev.cat||'').toLowerCase();
-    if(cat==='music')return 'img/art-swipe-music.webp';
-    if(cat==='outdoors')return (ev.tags||[]).some(t=>/lights|holiday/i.test(t))?'img/art-swipe-lights.webp':'img/art-swipe-river.webp';
-    return 'img/art-swipe-lights.webp';
+    const cat=String(ev.cat||'arts').toLowerCase();
+    const pool=CAT_ART_POOL[cat]||CAT_ART_POOL.arts;
+    const custom=safeEventImage(ev);
+    if(custom)return pool[0]||'img/art-swipe-lights.webp';
+    const primary=swipeArtwork(ev);
+    return pool.find(u=>u!==primary)||'img/art-swipe-lights.webp';
   }
   function renderDeck(){
     renderFilters();
@@ -5226,7 +5292,7 @@ function toggleSave(id){
   }).observe(root,{childList:true,subtree:true,characterData:true});
 })();
 </script>
-<script>window.RVA_VERSION="2.1.0-skyglass";window.RVA_BUILD="240f0c1fb1";window.RVA_APP_URL="https://amonrayford-ai.github.io/rva-engine/app.html";window.RVA_FEED_URL="https://rva-engine-relay.rva-engine.workers.dev";window.RVA_COMMUNITY_URL="https://rva-community.rva-engine.workers.dev";window.RVA_CHIP=function(msg,label,fn){var o=document.querySelector('.rva-chip');if(o)o.remove();var c=document.createElement('div');c.className='rva-chip';c.setAttribute('role','status');var t=document.createElement('span');t.textContent=msg;var b=document.createElement('button');b.type='button';b.textContent=label;b.onclick=fn;var x=document.createElement('button');x.type='button';x.className='x';x.setAttribute('aria-label','Dismiss');x.textContent='✕';x.onclick=function(){c.remove();};c.appendChild(t);c.appendChild(b);c.appendChild(x);document.body.appendChild(c);};(function(){if(!('serviceWorker' in navigator)||!/^https?:$/.test(location.protocol))return;var asked=false;
+<script>window.RVA_VERSION="2.1.1-skyglass";window.RVA_BUILD="240f0c1fb1";window.RVA_APP_URL="https://amonrayford-ai.github.io/rva-engine/app.html";window.RVA_FEED_URL="https://rva-engine-relay.rva-engine.workers.dev";window.RVA_COMMUNITY_URL="https://rva-community.rva-engine.workers.dev";window.RVA_CHIP=function(msg,label,fn){var o=document.querySelector('.rva-chip');if(o)o.remove();var c=document.createElement('div');c.className='rva-chip';c.setAttribute('role','status');var t=document.createElement('span');t.textContent=msg;var b=document.createElement('button');b.type='button';b.textContent=label;b.onclick=fn;var x=document.createElement('button');x.type='button';x.className='x';x.setAttribute('aria-label','Dismiss');x.textContent='✕';x.onclick=function(){c.remove();};c.appendChild(t);c.appendChild(b);c.appendChild(x);document.body.appendChild(c);};(function(){if(!('serviceWorker' in navigator)||!/^https?:$/.test(location.protocol))return;var asked=false;
 addEventListener('load',function(){navigator.serviceWorker.register('sw.js').then(function(reg){
 function offer(w){if(!w||!navigator.serviceWorker.controller)return;window.RVA_CHIP&&RVA_CHIP('A new version is ready','Update',function(){asked=true;w.postMessage('skipWaiting');});}
 offer(reg.waiting);reg.addEventListener('updatefound',function(){var w=reg.installing;w&&w.addEventListener('statechange',function(){if(w.state==='installed')offer(w);});});
