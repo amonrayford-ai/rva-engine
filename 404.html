@@ -4,51 +4,202 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Page not found — The RVA Engine</title>
-<link rel="icon" href="/icons/icon-192.png" sizes="192x192">
-<meta name="theme-color" content="#07080C">
+<link rel="icon" id="favIcon" href="icons/icon-192.png" sizes="192x192">
+<meta name="theme-color" content="#09142B">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap">
 <style>
-:root{
-  --bg-0:#07080C;--surface:#111218;--line:rgba(255,255,255,0.08);--line-hi:rgba(255,255,255,0.16);
-  --ink-0:#F5EFE6;--ink-1:#B4B2BA;--ink-2:#8E8E98;--accent:#E5A869;
-  --font-display:'Space Grotesk','Plus Jakarta Sans',system-ui,sans-serif;
-  --font-sans:'Plus Jakarta Sans',system-ui,sans-serif;
-  --font-mono:'JetBrains Mono',ui-monospace,monospace;
+@layer tokens, reset, base, components, states;
+
+@layer tokens {
+  :root {
+    --p-tw-sky-0: #09142B;
+    --p-tw-sky-1: #131B36;
+    --p-tw-sky-2: #1A1424;
+    --p-tw-surf-1: #11182E;
+    --p-tw-surf-2: #182240;
+    --p-tw-ink-0: #F8F5EF;
+    --p-tw-ink-1: #C8D0E0;
+    --p-tw-ink-2: #9AA6BF;
+    --p-amber-400: #FFD08A;
+    --p-bronze-400: #E5A869;
+    --p-cyan-300: #7DD3FC;
+
+    --font-display: 'Space Grotesk', 'Plus Jakarta Sans', system-ui, sans-serif;
+    --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+    --tap: 44px;
+    --ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+    color-scheme: dark;
+    --bg-0: var(--p-tw-sky-0);
+    --bg-canvas: linear-gradient(180deg, #09142B 0%, #131B36 48%, #1A1424 100%);
+    --bg-ambient:
+      radial-gradient(ellipse 85% 48% at 22% 4%, rgba(56, 189, 248, 0.14), transparent 55%),
+      radial-gradient(circle at 86% 18%, rgba(229, 168, 105, 0.12), transparent 46%),
+      radial-gradient(circle at 75% 78%, rgba(168, 85, 247, 0.09), transparent 48%);
+    --surface: var(--p-tw-surf-1);
+    --surface-2: var(--p-tw-surf-2);
+    --glass-bg: linear-gradient(155deg, rgba(255, 255, 255, 0.12) 0%, rgba(17, 24, 46, 0.78) 56%, rgba(15, 22, 44, 0.86) 100%);
+    --glass-rim: rgba(255, 255, 255, 0.18);
+    --glass-rim-hi: rgba(255, 255, 255, 0.34);
+    --glass-spec: inset 0 1.5px 0 rgba(255, 255, 255, 0.28), inset 0 -1px 0 rgba(0, 0, 0, 0.35), 0 24px 56px -12px rgba(4, 8, 22, 0.68);
+    --glass-pill-spec: inset 0 1.5px 0 rgba(255, 255, 255, 0.42), inset 0 -2px 4px rgba(0, 0, 0, 0.42), 0 8px 20px rgba(0, 0, 0, 0.38);
+    --ink-0: var(--p-tw-ink-0);
+    --ink-1: var(--p-tw-ink-1);
+    --ink-2: var(--p-tw-ink-2);
+    --accent: var(--p-bronze-400);
+    --accent-ink: var(--p-amber-400);
+    --white-pill: linear-gradient(180deg, #FFFFFF 0%, #EFE9DF 100%);
+    --white-pill-ink: #09142B;
+  }
 }
-*{box-sizing:border-box}
-body{
-  margin:0;min-height:100dvh;display:grid;place-items:center;padding:24px;
-  background:radial-gradient(800px 520px at 50% 0%,rgba(229,168,105,0.08),transparent 62%),var(--bg-0);
-  color:var(--ink-0);font:400 16px/1.6 var(--font-sans);text-align:center;
+
+@layer reset {
+  *, *::before, *::after {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+  }
+  a { color: inherit; }
 }
-main{
-  width:100%;max-width:440px;padding:34px 28px;border-radius:22px;
-  background:var(--surface);border:1px solid var(--line-hi);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,0.1),0 28px 64px rgba(0,0,0,0.55);
+
+@layer base {
+  html {
+    background: var(--bg-0);
+    overflow-x: clip;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    margin: 0;
+    min-height: 100dvh;
+    display: grid;
+    place-items: center;
+    padding: 24px;
+    background: var(--bg-ambient), var(--bg-canvas);
+    background-attachment: fixed;
+    color: var(--ink-0);
+    font: 400 16px/1.6 var(--font-sans);
+    text-align: center;
+    -webkit-font-smoothing: antialiased;
+  }
+  :focus-visible {
+    outline: 2px solid var(--accent-ink);
+    outline-offset: 2px;
+  }
 }
-.emblem{
-  width:48px;height:48px;margin:0 auto 18px;border-radius:14px;
-  display:grid;place-items:center;background:#181A23;border:1px solid var(--line-hi);color:var(--accent);
+
+@layer components {
+  main {
+    width: 100%;
+    max-width: 460px;
+    padding: 36px 28px;
+    border-radius: 24px;
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-rim);
+    border-top-color: var(--glass-rim-hi);
+    -webkit-backdrop-filter: blur(20px) saturate(185%);
+    backdrop-filter: blur(20px) saturate(185%);
+    box-shadow: var(--glass-spec);
+  }
+  .emblem {
+    width: 50px;
+    height: 50px;
+    margin: 0 auto 18px;
+    border-radius: 14px;
+    display: grid;
+    place-items: center;
+    background: var(--surface-2);
+    border: 1px solid var(--glass-rim-hi);
+    box-shadow: var(--glass-pill-spec);
+    color: var(--accent-ink);
+  }
+  .code {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 12px;
+    border-radius: 999px;
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-rim-hi);
+    box-shadow: var(--glass-pill-spec);
+    font: 600 11px/1.2 var(--font-mono);
+    letter-spacing: 0.10em;
+    text-transform: uppercase;
+    color: var(--ink-0);
+    margin: 0 0 14px;
+  }
+  .led {
+    display: inline-block;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 8px var(--accent);
+    flex-shrink: 0;
+  }
+  h1 {
+    font: 700 28px/1.15 var(--font-display);
+    letter-spacing: -0.025em;
+    margin: 0 0 12px;
+  }
+  p {
+    color: var(--ink-1);
+    margin: 0 0 24px;
+    font-size: 15px;
+  }
+  .row {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: var(--tap);
+    min-width: var(--tap);
+    padding: 0 20px;
+    border-radius: 999px;
+    text-decoration: none;
+    font: 600 14px/1 var(--font-sans);
+    background: var(--white-pill);
+    color: var(--white-pill-ink);
+    border: 1px solid var(--glass-rim-hi);
+    box-shadow: var(--glass-pill-spec);
+    transition: transform 180ms var(--ease);
+  }
+  .btn:hover { transform: translateY(-1px); }
+  .btn:active { transform: scale(0.96); }
+  .btn.g {
+    background: var(--glass-bg);
+    color: var(--ink-0);
+    border: 1px solid var(--glass-rim);
+    border-top-color: var(--glass-rim-hi);
+    font-weight: 600;
+  }
 }
-.code{
-  font:500 12px/1 var(--font-mono);letter-spacing:0.12em;text-transform:uppercase;
-  color:var(--accent);margin:0 0 10px;
+
+@layer states {
+  @media (max-width: 360px) {
+    main { padding: 26px 18px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms;
+      animation-iteration-count: 1;
+      transition-duration: 0.01ms;
+    }
+  }
+  @media (prefers-reduced-transparency: reduce) {
+    main, .code, .btn.g {
+      -webkit-backdrop-filter: none;
+      backdrop-filter: none;
+      background: var(--surface);
+    }
+  }
 }
-h1{font:700 28px/1.15 var(--font-display);letter-spacing:-0.025em;margin:0 0 12px}
-p{color:var(--ink-1);margin:0 0 24px;font-size:15px}
-.row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
-a{
-  display:inline-flex;align-items:center;justify-content:center;
-  min-height:44px;padding:0 20px;border-radius:999px;text-decoration:none;
-  font:600 14px/1 var(--font-sans);
-  background:var(--ink-0);color:var(--bg-0);border:1px solid rgba(255,255,255,0.3);
-}
-a.g{
-  background:rgba(255,255,255,0.03);color:var(--ink-0);border:1px solid var(--line-hi);font-weight:500;
-}
-@media (max-width:360px){main{padding:26px 18px}}
 </style>
 </head>
 <body>
@@ -56,13 +207,24 @@ a.g{
   <div class="emblem" aria-hidden="true">
     <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3"/><polygon points="12 7 14.5 12 12 17 9.5 12" fill="currentColor" stroke="none"/></svg>
   </div>
-  <p class="code">Signal 404 &middot; Richmond</p>
+  <p class="code"><span class="led" aria-hidden="true"></span>Signal 404 &middot; Richmond</p>
   <h1>That block isn't here.</h1>
   <p>The page moved or doesn't exist. Return to the main launch page or step straight into the app.</p>
   <div class="row">
-    <a href="/app.html">Open The RVA Engine</a>
-    <a class="g" href="/">Home</a>
+    <a class="btn" id="goApp" href="app.html">Open The RVA Engine</a>
+    <a class="btn g" id="goHome" href="./">Home</a>
   </div>
 </main>
+<script>
+(function(){
+  var base = location.pathname.indexOf('/rva-engine/') === 0 ? '/rva-engine/' : '/';
+  var fav = document.getElementById('favIcon');
+  var goApp = document.getElementById('goApp');
+  var goHome = document.getElementById('goHome');
+  if (fav) fav.href = base + 'icons/icon-192.png';
+  if (goApp) goApp.href = base + 'app.html';
+  if (goHome) goHome.href = base;
+})();
+</script>
 </body>
 </html>

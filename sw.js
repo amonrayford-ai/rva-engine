@@ -5,32 +5,40 @@
    install the new worker copies every file whose hash is unchanged out of the previous cache, so a deploy only
    re-downloads what changed (three.js and the images usually stay put). GitHub Pages ignores _headers, so the
    worker has to do this itself. */
-const VERSION = '2.0.0-beta-a2a8a01db0';
+const VERSION = '2.1.0-skyglass-9286bbdf00';
 const CACHE = 'rva-engine-' + VERSION;
 const FILES = [
  {
   "u": "./",
-  "h": "4867947357db"
+  "h": "a076aa7f4543"
  },
  {
   "u": "index.html",
-  "h": "4867947357db"
+  "h": "a076aa7f4543"
  },
  {
   "u": "app.html",
-  "h": "17f8a2820afd"
+  "h": "9286bbdf0046"
+ },
+ {
+  "u": "explore.html",
+  "h": "32463aef500a"
+ },
+ {
+  "u": "404.html",
+  "h": "6f354efb8f47"
  },
  {
   "u": "site.css",
-  "h": "89c2779225a6"
- },
- {
-  "u": "vendor/three-0.149.0.min.js",
-  "h": "8a5f7249903b"
+  "h": "354d774ddbd6"
  },
  {
   "u": "manifest.webmanifest",
   "h": "bbdd9070a01e"
+ },
+ {
+  "u": "vendor/three-0.149.0.min.js",
+  "h": "8a5f7249903b"
  },
  {
   "u": "favicon.ico",
@@ -57,28 +65,120 @@ const FILES = [
   "h": "d2c3b3f1e360"
  },
  {
-  "u": "img/ic-feeds.webp",
-  "h": "fad1d86f8c6e"
- },
- {
-  "u": "img/ic-life.webp",
-  "h": "6d73b57ea54e"
- },
- {
-  "u": "img/ic-map.webp",
-  "h": "cd9910b873fd"
- },
- {
-  "u": "img/ic-sky.webp",
-  "h": "af8df3ec465b"
- },
- {
-  "u": "img/ic-swipe.webp",
-  "h": "e3d2cfb249ce"
- },
- {
   "u": "img/og-card.png",
   "h": "d047a26144db"
+ },
+ {
+  "u": "img/shot-desktop.webp",
+  "h": "0cb935c82caa"
+ },
+ {
+  "u": "img/shot-feeds.webp",
+  "h": "e68108a07b1e"
+ },
+ {
+  "u": "img/shot-home.webp",
+  "h": "f4da9eee10ca"
+ },
+ {
+  "u": "img/shot-life.webp",
+  "h": "a1505a81e788"
+ },
+ {
+  "u": "img/shot-map.webp",
+  "h": "d695035ba630"
+ },
+ {
+  "u": "img/shot-swipe.webp",
+  "h": "c8ac57b9c44f"
+ },
+ {
+  "u": "img/art-rva-overhead-day.webp",
+  "h": "b216529262ff"
+ },
+ {
+  "u": "img/art-rva-overhead-twilight.webp",
+  "h": "ee8f0997a64b"
+ },
+ {
+  "u": "img/art-rva-day.webp",
+  "h": "63e349564a75"
+ },
+ {
+  "u": "img/art-rva-twilight.webp",
+  "h": "f9cf90b2fadf"
+ },
+ {
+  "u": "img/hood-church-hill.webp",
+  "h": "ff2d3fe5287e"
+ },
+ {
+  "u": "img/hood-downtown.webp",
+  "h": "b9ac6bd48d96"
+ },
+ {
+  "u": "img/hood-manchester.webp",
+  "h": "ec82c4d9ee35"
+ },
+ {
+  "u": "img/hood-museum-district.webp",
+  "h": "91a117dea310"
+ },
+ {
+  "u": "img/hood-northside.webp",
+  "h": "5265307cdbb1"
+ },
+ {
+  "u": "img/hood-scotts-addition.webp",
+  "h": "9f3ce62d4b0f"
+ },
+ {
+  "u": "img/hood-shockoe-bottom.webp",
+  "h": "15ba509e3df5"
+ },
+ {
+  "u": "img/hood-the-fan.webp",
+  "h": "e00be6274f59"
+ },
+ {
+  "u": "img/art-swipe-arts.webp",
+  "h": "6c7a48086084"
+ },
+ {
+  "u": "img/art-swipe-cinema.webp",
+  "h": "3cf54141830b"
+ },
+ {
+  "u": "img/art-swipe-editorial.webp",
+  "h": "e660a6504268"
+ },
+ {
+  "u": "img/art-swipe-food.webp",
+  "h": "042cce29d612"
+ },
+ {
+  "u": "img/art-swipe-lights.webp",
+  "h": "ebb1e7b51710"
+ },
+ {
+  "u": "img/art-swipe-market.webp",
+  "h": "522a6815a3fb"
+ },
+ {
+  "u": "img/art-swipe-music.webp",
+  "h": "cf982b3a3e08"
+ },
+ {
+  "u": "img/art-swipe-nightlife.webp",
+  "h": "9b7b53a2bc15"
+ },
+ {
+  "u": "img/art-swipe-river.webp",
+  "h": "a11b1a2ae8b3"
+ },
+ {
+  "u": "img/art-swipe-sports.webp",
+  "h": "07653b34c02d"
  },
  {
   "u": "img/playlist/wk-golden.jpg",
@@ -107,46 +207,6 @@ const FILES = [
  {
   "u": "img/playlist/wk-sunday.jpg",
   "h": "8b39f2fc4859"
- },
- {
-  "u": "img/shot-desktop.webp",
-  "h": "b1178475dbc3"
- },
- {
-  "u": "img/shot-feeds.webp",
-  "h": "28bfb2065a50"
- },
- {
-  "u": "img/shot-home.webp",
-  "h": "b46d2597340f"
- },
- {
-  "u": "img/shot-life.webp",
-  "h": "8c1a6fb7a11c"
- },
- {
-  "u": "img/shot-map.webp",
-  "h": "ed4185323dc7"
- },
- {
-  "u": "img/shot-swipe.webp",
-  "h": "867b5a628e17"
- },
- {
-  "u": "img/skyline-day-1600.webp",
-  "h": "9a8d5862925b"
- },
- {
-  "u": "img/skyline-day-800.webp",
-  "h": "131747a6d8e7"
- },
- {
-  "u": "img/skyline-night-1600.webp",
-  "h": "630f2d9de823"
- },
- {
-  "u": "img/skyline-night-800.webp",
-  "h": "78a16f4f8d2a"
  }
 ];
 const MANIFEST = '__rva-manifest.json';   // never requested by pages; lives only inside the caches
