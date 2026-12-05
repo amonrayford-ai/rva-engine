@@ -1,0 +1,34 @@
+{
+  "name": "The RVA Engine",
+  "purpose": "Richmond, Virginia civic and cultural city companion PWA — live sun/moon sky over Richmond, daily events deck across 8 neighborhoods, 3D city diorama + street atlas, local food & arts feeds, and real-time GRTC Pulse arrivals.",
+  "audience": "Richmond residents and visitors on mobile phones (320px-430px one-handed touch) and desktop browsers (900px-1440px).",
+  "stack": "Single-file static PWA (HTML/CSS/ES6 + Three.js r149 + Leaflet 1.9.4 + Cloudflare Workers), deployed via GitHub Pages.",
+  "constraints": {
+    "eventsCount": 165,
+    "neighborhoods": 8,
+    "localStorageSchema": "v4 (rva-engine-v2)",
+    "workers": [
+      "https://rva-engine-relay.rva-engine.workers.dev/pulse",
+      "https://rva-community.rva-engine.workers.dev/community/feed"
+    ],
+    "touchTargetMinPx": 44,
+    "zeroOverflowViewports": ["320x568", "360x740", "390x844", "740x360", "1280x800"],
+    "cspStrict": true
+  },
+  "visualPrinciples": [
+    "Living atmospheric Richmond worlds (twilight skyline, sunlit diorama, local venue art) behind translucent glass so light visibly refracts",
+    "Sculpted 3D Liquid Glass pills and beveled hardware/ceramic controls with multi-stop specular rims",
+    "Expressive color & luminous accents (golden amber, twilight sapphire, cyan-ice refraction, sunlit sky) — never dead pitch-black wireframes"
+  ],
+  "referencePhotos": [
+    "Reference Photos/Game Engine/Game Engine/modern-ui-elements-translucent-glass-liquid-effects-dark-surface-collection-sleek-ui-elements-featuring-411959647.webp",
+    "Reference Photos/Game Engine/Game Engine/sleek-ui-elements-for-modern-design-projects-vector.jpg",
+    "Reference Photos/Game Engine/Game Engine/clean-minimalist-top-view-various-shaped-buttons-white-black-gray-one-having-red-light-all-white-surface-375896584.webp",
+    "Reference Photos/Game Engine/Game Engine/still-385b56a1a1a4438ac2568770f0047340.webp",
+    "Reference Photos/Game Engine/Game Engine/057405195065543.6606bdbca60dc.webp",
+    "RVA Engine App/sources/image/RVA Engine/12e2b7e0d504ba1b46b98d661f5494e7.jpg",
+    "RVA Engine App/sources/image/RVA Engine/4ce1b8187424035.65886e2e3d1b5.png",
+    "RVA Engine App/sources/image/RVA Engine/1000_F_1253116897_aMWS8dlpbyASw2aVWgWt8p2ENw3eUiAV.jpg",
+    "RVA Engine App/sources/image/RVA Engine/f438c38d-4f99-4854-a659-3b220f16cc2a_medium.webp"
+  ]
+}

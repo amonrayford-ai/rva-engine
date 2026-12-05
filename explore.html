@@ -1,0 +1,849 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>The RVA Engine — 3 Direction Explore</title>
+<meta name="theme-color" content="#091326">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap">
+<style>
+*,*::before,*::after{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+html,body{margin:0;padding:0;min-height:100%;font-family:'Plus Jakarta Sans',-apple-system,BlinkMacSystemFont,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased;}
+button,a{font:inherit;color:inherit;text-decoration:none;}
+button{background:none;border:0;padding:0;cursor:pointer;}
+img{display:block;max-width:100%;}
+
+body{
+  background:#07090e;color:#f5f5f7;
+  transition:background .35s ease,color .35s ease;
+}
+body[data-dir="A"]{background:linear-gradient(180deg,#09142b 0%,#161c36 52%,#1c1320 100%);color:#f8f5ef;}
+body[data-dir="B"]{background:radial-gradient(ellipse 90% 55% at 50% -8%,rgba(56,189,248,0.22),transparent 65%),radial-gradient(circle at 88% 72%,rgba(168,85,247,0.16),transparent 45%),#050811;color:#f4f8ff;}
+body[data-dir="C"]{background:linear-gradient(180deg,#cfe5f5 0%,#dce9f2 45%,#e9eef2 100%);color:#141a24;}
+
+/* Sticky Direction Picker Bar */
+.exp-bar{
+  position:sticky;top:0;z-index:60;
+  padding:max(10px,env(safe-area-inset-top)) 12px 10px;
+  background:rgba(10,13,22,0.72);
+  backdrop-filter:blur(22px) saturate(165%);-webkit-backdrop-filter:blur(22px) saturate(165%);
+  border-bottom:1px solid rgba(255,255,255,0.14);
+}
+body[data-dir="C"] .exp-bar{background:rgba(245,248,252,0.78);border-bottom-color:rgba(20,26,36,0.1);color:#141a24;}
+.exp-inner{max-width:1180px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;}
+.exp-brand{display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+.exp-badge{
+  padding:4px 9px;border-radius:999px;font:700 10px/1 'JetBrains Mono',monospace;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap;
+  background:rgba(229,168,105,0.2);border:1px solid rgba(229,168,105,0.45);color:#ffd29d;
+}
+body[data-dir="C"] .exp-badge{background:rgba(234,88,12,0.12);border-color:rgba(234,88,12,0.3);color:#c2410c;}
+.exp-title{font:700 14px/1.2 'Space Grotesk',sans-serif;white-space:nowrap;}
+.dir-tabs{display:flex;gap:6px;overflow-x:auto;max-width:100%;padding:2px 0;scrollbar-width:none;}
+.dir-tabs::-webkit-scrollbar{display:none;}
+.dir-btn{
+  min-height:36px;padding:0 11px;border-radius:999px;white-space:nowrap;flex:none;
+  font:600 11.5px/1 'Plus Jakarta Sans',sans-serif;
+  border:1px solid rgba(255,255,255,0.16);background:rgba(255,255,255,0.07);
+  transition:transform .16s ease,background .2s ease,color .2s ease;
+}
+body[data-dir="C"] .dir-btn{border-color:rgba(20,26,36,0.12);background:rgba(255,255,255,0.65);color:#1e293b;}
+.dir-btn.active{background:#fff;color:#080b12;border-color:#fff;box-shadow:0 6px 20px rgba(0,0,0,0.28);}
+body[data-dir="C"] .dir-btn.active{background:#111827;color:#fff;border-color:#111827;}
+
+.stage-wrap{
+  max-width:1180px;margin:0 auto;padding:18px 14px 48px;
+  display:grid;grid-template-columns:1fr;gap:22px;align-items:start;
+}
+@media (min-width:940px){
+  .stage-wrap{grid-template-columns:410px 1fr;padding:28px 24px 60px;gap:32px;}
+}
+
+/* Device Preview Frame */
+.phone-stage{
+  width:100%;max-width:402px;margin:0 auto;border-radius:38px;overflow:hidden;position:relative;
+  border:1.5px solid rgba(255,255,255,0.22);
+  box-shadow:0 32px 72px rgba(0,0,0,0.55),inset 0 1px 0 rgba(255,255,255,0.35);
+}
+body[data-dir="C"] .phone-stage{border-color:rgba(255,255,255,0.9);box-shadow:0 28px 65px rgba(25,50,80,0.22),inset 0 1px 0 #fff;}
+
+.view-panel{display:none;min-height:730px;position:relative;overflow:hidden;}
+.view-panel.active{display:flex;flex-direction:column;}
+
+/* ==================== DIRECTION A: SKYGLASS TWILIGHT ==================== */
+/* Inspired by 12e2b7e0, 4ce1b818, f438c38d + 21st #44445, #47153, #44972, #7902 */
+.dirA{
+  background:#0c1730;color:#fff;
+}
+.dirA-bg{
+  position:absolute;inset:0;z-index:0;overflow:hidden;
+}
+.dirA-bg img{
+  width:100%;height:340px;object-fit:cover;object-position:center 35%;
+  filter:saturate(1.15) contrast(1.04);
+}
+.dirA-bg::after{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(180deg,rgba(8,15,34,0.18) 0%,rgba(12,20,44,0.45) 26%,rgba(14,19,38,0.88) 44%,rgba(10,14,26,0.96) 100%);
+}
+.dirA-scroll{position:relative;z-index:2;padding:16px 14px 108px;display:flex;flex-direction:column;gap:12px;flex:1;}
+.glass-a{
+  position:relative;border-radius:24px;padding:16px;
+  background:linear-gradient(155deg,rgba(255,255,255,0.2) 0%,rgba(255,255,255,0.07) 52%,rgba(255,255,255,0.12) 100%);
+  backdrop-filter:blur(20px) saturate(185%) brightness(1.06);
+  -webkit-backdrop-filter:blur(20px) saturate(185%) brightness(1.06);
+  border:1px solid rgba(255,255,255,0.28);
+  box-shadow:inset 0 1.5px 0 rgba(255,255,255,0.48),inset 0 -1px 0 rgba(0,0,0,0.25),0 18px 36px rgba(4,8,22,0.38);
+}
+.glass-a-pill{
+  display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 13px;border-radius:999px;white-space:nowrap;
+  background:linear-gradient(180deg,rgba(255,255,255,0.3),rgba(255,255,255,0.12));
+  backdrop-filter:blur(16px) saturate(190%);-webkit-backdrop-filter:blur(16px) saturate(190%);
+  border:1px solid rgba(255,255,255,0.38);
+  box-shadow:inset 0 1.5px 0 rgba(255,255,255,0.58),0 8px 20px rgba(0,0,0,0.28);
+  font:600 12.5px/1 'Plus Jakarta Sans',sans-serif;color:#fff;text-shadow:0 1px 4px rgba(0,0,0,0.35);
+  transition:transform .16s ease,background .16s ease;
+}
+.glass-a-pill:active{transform:scale(0.95);}
+.glass-a-pill.warm{background:linear-gradient(180deg,rgba(255,196,120,0.94),rgba(229,144,68,0.92));color:#1a1008;border-color:rgba(255,235,200,0.9);text-shadow:none;}
+.glass-a-pill.map-pin{background:linear-gradient(180deg,rgba(14,22,46,0.72),rgba(10,16,34,0.82));border-color:rgba(255,255,255,0.45);box-shadow:0 8px 18px rgba(0,0,0,0.42),inset 0 1px 0 rgba(255,255,255,0.4);}
+.dirA-topbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:4px;}
+.dirA-brand{font:700 15px/1 'Space Grotesk',sans-serif;letter-spacing:-0.01em;text-shadow:0 2px 8px rgba(0,0,0,0.4);}
+.dirA-brand span{color:#ffd08a;}
+.dirA-hero{padding-top:34px;text-align:left;}
+.dirA-clock{font:700 56px/0.92 'Space Grotesk',sans-serif;letter-spacing:-0.04em;text-shadow:0 6px 24px rgba(0,0,0,0.68);}
+.dirA-clock small{font-size:18px;color:#ffd08a;margin-left:6px;text-shadow:0 2px 12px rgba(0,0,0,0.9);}
+.dirA-date{font:500 13.5px/1.3 'Plus Jakarta Sans',sans-serif;color:rgba(255,255,255,0.88);margin-top:6px;text-shadow:0 2px 8px rgba(0,0,0,0.5);}
+
+/* Notched Liquid Glass Tab Bar (#44972 adapted) */
+.lgd-wrap{position:absolute;left:12px;right:12px;bottom:10px;height:86px;z-index:20;pointer-events:none;}
+.lgd-svg{position:absolute;left:0;bottom:0;width:100%;height:86px;filter:drop-shadow(0 12px 24px rgba(0,0,0,0.45));}
+.lgd-orb{
+  position:absolute;top:4px;width:52px;height:52px;margin-left:-26px;border-radius:50%;pointer-events:none;
+  background:radial-gradient(circle at 30% 25%,rgba(255,255,255,0.68),rgba(255,214,155,0.34) 55%,rgba(255,255,255,0.16));
+  backdrop-filter:blur(12px) saturate(190%);-webkit-backdrop-filter:blur(12px) saturate(190%);
+  border:1.5px solid rgba(255,255,255,0.75);
+  box-shadow:inset 0 2px 3px rgba(255,255,255,0.85),0 10px 22px rgba(0,0,0,0.35);
+  transition:left .32s cubic-bezier(.34,1.38,.64,1);
+}
+.lgd-row{position:absolute;left:0;right:0;bottom:0;height:62px;display:grid;grid-template-columns:repeat(3,1fr);align-items:center;pointer-events:auto;}
+.lgd-item{
+  height:62px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:rgba(255,255,255,0.8);font:600 11px/1 'Plus Jakarta Sans',sans-serif;
+}
+.lgd-item.active{color:#fff;}
+.lgd-item svg{width:20px;height:20px;transition:transform .28s cubic-bezier(.34,1.38,.64,1);}
+.lgd-item.active svg{transform:translateY(-22px);color:#111827;}
+
+/* Full-bleed Photo Swipe Card (#7902 adapted) */
+.poster-card{
+  position:relative;height:445px;border-radius:26px;overflow:hidden;
+  border:1.5px solid rgba(255,255,255,0.32);box-shadow:0 22px 48px rgba(0,0,0,0.52);
+}
+.poster-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .4s ease;}
+.poster-card::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,12,24,0.35) 0%,transparent 35%,rgba(7,10,20,0.88) 72%,rgba(6,8,16,0.96) 100%);}
+.poster-top{position:relative;z-index:2;padding:14px;display:flex;justify-content:space-between;align-items:center;}
+.poster-bottom{position:absolute;left:12px;right:12px;bottom:12px;z-index:2;padding:14px;border-radius:20px;background:rgba(16,22,38,0.52);backdrop-filter:blur(18px) saturate(170%);-webkit-backdrop-filter:blur(18px) saturate(170%);border:1px solid rgba(255,255,255,0.24);box-shadow:inset 0 1px 0 rgba(255,255,255,0.35);}
+
+/* ==================== DIRECTION B: PRISM HARDWARE ==================== */
+/* Inspired by modern-ui-elements-411959647, still-385b (Librium), 057405 + 21st #40327, #46690, #11494 */
+.dirB{background:#050811;color:#f4f8ff;}
+.dirB-glow{
+  position:absolute;inset:0;z-index:0;pointer-events:none;
+  background:
+    radial-gradient(circle at 20% 8%,rgba(56,189,248,0.26),transparent 42%),
+    radial-gradient(circle at 86% 24%,rgba(168,85,247,0.22),transparent 40%),
+    radial-gradient(circle at 50% 85%,rgba(34,211,238,0.12),transparent 50%);
+}
+.dirB-scroll{position:relative;z-index:2;padding:16px 14px 96px;display:flex;flex-direction:column;gap:12px;flex:1;}
+/* 3D Ice-Glass Puck & Card (#411959647 material physics) */
+.puck-card{
+  position:relative;border-radius:22px;padding:16px;
+  background:linear-gradient(160deg,rgba(19,28,48,0.88),rgba(9,13,26,0.94));
+  border:1px solid rgba(125,211,252,0.26);
+  box-shadow:inset 0 1.5px 0 rgba(186,230,253,0.42),inset 0 -3px 8px rgba(0,8,24,0.85),0 18px 38px rgba(0,0,0,0.62);
+}
+.puck-hero-irid{
+  position:relative;border-radius:22px;padding:16px;overflow:hidden;
+  background:linear-gradient(135deg,#22d3ee 0%,#818cf8 45%,#f472b6 100%);
+  color:#060913;
+  box-shadow:inset 0 2px 0 rgba(255,255,255,0.72),0 16px 34px rgba(56,189,248,0.25);
+}
+.puck-btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:42px;padding:0 16px;border-radius:999px;
+  background:linear-gradient(180deg,rgba(125,211,252,0.28) 0%,rgba(14,116,144,0.34) 100%);
+  border:1.5px solid rgba(165,243,252,0.68);
+  box-shadow:inset 0 2px 3px rgba(255,255,255,0.62),inset 0 -3px 5px rgba(0,30,60,0.7),0 8px 20px rgba(8,145,178,0.35);
+  font:700 12.5px/1 'Space Grotesk',sans-serif;color:#ecfeff;
+  transition:transform .14s ease;
+}
+.puck-btn:active{transform:scale(0.94);}
+.puck-circle{
+  width:56px;height:56px;border-radius:50%;display:grid;place-items:center;
+  background:linear-gradient(180deg,rgba(165,243,252,0.34),rgba(8,47,73,0.78));
+  border:1.5px solid rgba(165,243,252,0.78);
+  box-shadow:inset 0 2px 4px rgba(255,255,255,0.72),inset 0 -4px 7px rgba(0,20,45,0.82),0 10px 22px rgba(6,182,212,0.32);
+  color:#fff;font:700 18px/1 'Space Grotesk',sans-serif;
+}
+/* Web3Bento #40327 Stacked Interactive Passes */
+.pass-stack{position:relative;height:148px;margin-top:10px;cursor:pointer;transition:height .32s cubic-bezier(.22,1,.36,1);}
+.pass-stack.fanned{height:226px;}
+.pass-layer{
+  position:absolute;left:0;right:0;height:82px;border-radius:16px;padding:11px 14px;display:flex;justify-content:space-between;align-items:flex-start;
+  border:1px solid rgba(255,255,255,0.38);
+  box-shadow:0 10px 22px rgba(0,0,0,0.42),inset 0 1px 0 rgba(255,255,255,0.55);
+  transition:top .32s cubic-bezier(.22,1,.36,1),transform .32s cubic-bezier(.22,1,.36,1);
+}
+.pass-layer.p1{top:0;background:linear-gradient(135deg,#0ea5e9,#6366f1);color:#fff;z-index:1;}
+.pass-layer.p2{top:32px;background:linear-gradient(135deg,#a855f7,#ec4899);color:#fff;z-index:2;}
+.pass-layer.p3{top:64px;background:linear-gradient(135deg,#f59e0b,#ef4444);color:#fff;z-index:3;}
+.pass-stack.fanned .p1{top:0;}
+.pass-stack.fanned .p2{top:72px;}
+.pass-stack.fanned .p3{top:144px;}
+
+.dirB-dock{
+  position:absolute;left:14px;right:14px;bottom:12px;height:62px;border-radius:999px;padding:5px;z-index:20;
+  display:grid;grid-template-columns:repeat(3,1fr);gap:4px;
+  background:rgba(10,16,32,0.88);border:1px solid rgba(125,211,252,0.35);
+  backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);
+  box-shadow:0 16px 34px rgba(0,0,0,0.7),inset 0 1px 0 rgba(186,230,253,0.3);
+}
+.dirB-tab{
+  border-radius:999px;display:flex;align-items:center;justify-content:center;gap:6px;
+  font:600 12px/1 'Space Grotesk',sans-serif;color:#94a3b8;
+}
+.dirB-tab.active{
+  background:linear-gradient(135deg,#38bdf8,#818cf8);color:#050811;
+  box-shadow:0 0 18px rgba(56,189,248,0.45),inset 0 1px 0 rgba(255,255,255,0.65);
+}
+
+/* ==================== DIRECTION C: SUNLIT RVA EDITORIAL ==================== */
+/* Inspired by sleek-ui-elements, clean-minimalist-top-view-375896584, 1000_F_1253116897 + 21st #35044, #7902 */
+.dirC{background:linear-gradient(180deg,#d8e9f6 0%,#edf2f7 100%);color:#111827;}
+.dirC-sky{
+  position:relative;height:192px;overflow:hidden;border-radius:0 0 28px 28px;
+}
+.dirC-sky img{width:100%;height:100%;object-fit:cover;object-position:center 55%;}
+.dirC-sky::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,35,60,0.22) 0%,transparent 55%,rgba(232,240,248,0.3) 100%);}
+.dirC-scroll{padding:14px 14px 96px;display:flex;flex-direction:column;gap:12px;flex:1;position:relative;z-index:2;}
+.crystal-card{
+  border-radius:22px;padding:16px;
+  background:linear-gradient(155deg,rgba(255,255,255,0.72),rgba(255,255,255,0.42));
+  backdrop-filter:blur(22px) saturate(160%);-webkit-backdrop-filter:blur(22px) saturate(160%);
+  border:1.5px solid rgba(255,255,255,0.92);
+  box-shadow:0 14px 30px rgba(30,58,90,0.12),inset 0 1.5px 0 #fff;
+}
+.hw-pill{
+  display:inline-flex;align-items:center;gap:7px;min-height:42px;padding:0 16px;border-radius:999px;
+  background:linear-gradient(180deg,#ffffff,#eef2f6);color:#111827;
+  border:1px solid rgba(255,255,255,0.95);
+  box-shadow:0 8px 18px rgba(15,23,42,0.12),inset 0 1px 0 #fff,inset 0 -2px 4px rgba(148,163,184,0.3);
+  font:700 12.5px/1 'Plus Jakarta Sans',sans-serif;
+}
+.hw-pill.dark{
+  background:linear-gradient(180deg,#272b36,#14171f);color:#fff;border-color:rgba(255,255,255,0.2);
+  box-shadow:0 10px 20px rgba(15,23,42,0.25),inset 0 1px 0 rgba(255,255,255,0.25);
+}
+.hw-led{width:7px;height:7px;border-radius:50%;background:#ef4444;box-shadow:0 0 8px rgba(239,68,68,0.85);}
+.dirC-dock{
+  position:absolute;left:14px;right:14px;bottom:12px;height:62px;border-radius:999px;padding:5px;z-index:20;
+  display:grid;grid-template-columns:repeat(3,1fr);gap:5px;
+  background:rgba(255,255,255,0.82);border:1.5px solid rgba(255,255,255,0.95);
+  backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);
+  box-shadow:0 14px 32px rgba(20,40,70,0.16),inset 0 1px 0 #fff;
+}
+.dirC-tab{border-radius:999px;font:700 12px/1 'Plus Jakarta Sans',sans-serif;color:#475569;display:flex;align-items:center;justify-content:center;gap:6px;}
+.dirC-tab.active{background:linear-gradient(180deg,#1e293b,#0f172a);color:#fff;box-shadow:0 6px 14px rgba(15,23,42,0.28);}
+
+/* Comparison & Architecture Breakdown Column */
+.brief-col{display:flex;flex-direction:column;gap:14px;}
+.brief-card{
+  border-radius:24px;padding:20px;
+  background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.14);
+  backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
+}
+body[data-dir="C"] .brief-card{background:rgba(255,255,255,0.72);border-color:rgba(255,255,255,0.95);box-shadow:0 12px 28px rgba(30,58,90,0.1);}
+.brief-card h2{margin:0 0 8px;font:700 22px/1.15 'Space Grotesk',sans-serif;}
+.brief-grid{display:grid;grid-template-columns:1fr;gap:10px;margin-top:12px;}
+@media (min-width:600px){.brief-grid{grid-template-columns:1fr 1fr;}}
+.kv{padding:12px;border-radius:14px;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);}
+body[data-dir="C"] .kv{background:rgba(255,255,255,0.75);border-color:rgba(15,23,42,0.08);}
+.kv b{display:block;font:600 10.5px/1.2 'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.08em;opacity:.7;margin-bottom:5px;}
+.kv span{font-size:13px;line-height:1.4;}
+.ref-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;}
+.ref-link{
+  padding:6px 11px;border-radius:999px;font:600 11.5px/1 'JetBrains Mono',monospace;
+  background:rgba(255,255,255,0.09);border:1px solid rgba(255,255,255,0.18);
+}
+body[data-dir="C"] .ref-link{background:#fff;border-color:rgba(15,23,42,0.12);color:#0f172a;}
+
+/* Mini Interactive Controls inside Panels */
+.sub-hide{display:none!important;}
+.row-sb{display:flex;align-items:center;justify-content:space-between;gap:10px;}
+.tiny-chip{padding:4px 9px;border-radius:999px;font:600 11px/1 'JetBrains Mono',monospace;background:rgba(255,255,255,0.16);border:1px solid rgba(255,255,255,0.28);}
+body[data-dir="C"] .tiny-chip{background:rgba(15,23,42,0.08);border-color:rgba(15,23,42,0.12);color:#1e293b;}
+</style>
+</head>
+<body data-dir="A">
+<header class="exp-bar">
+  <div class="exp-inner">
+    <div class="exp-brand">
+      <span class="exp-badge">Explore · 3 Directions</span>
+      <span class="exp-title">The RVA Engine — Visual Pivot</span>
+    </div>
+    <nav class="dir-tabs" role="tablist" aria-label="Design directions">
+      <button type="button" class="dir-btn active" role="tab" aria-selected="true" data-dir-pick="A">A · Skyglass</button>
+      <button type="button" class="dir-btn" role="tab" aria-selected="false" data-dir-pick="B">B · Prism HUD</button>
+      <button type="button" class="dir-btn" role="tab" aria-selected="false" data-dir-pick="C">C · Sunlit</button>
+    </nav>
+  </div>
+</header>
+
+<main class="stage-wrap">
+  <!-- INTERACTIVE PHONE PREVIEW FRAME -->
+  <section class="phone-stage" aria-label="Interactive phone preview">
+
+    <!-- ==================== DIRECTION A ==================== -->
+    <div class="view-panel dirA active" id="panel-A">
+      <div class="dirA-bg">
+        <img src="img/art-rva-twilight.webp" alt="Richmond Main St Station, James River, Capitol and skyline at golden-hour twilight">
+      </div>
+
+      <!-- A / HOME -->
+      <div class="dirA-scroll" data-screen="A-home">
+        <div class="dirA-topbar">
+          <div class="dirA-brand">The <span>RVA</span> Engine</div>
+          <button type="button" class="glass-a-pill" style="min-height:36px;padding:0 12px;">
+            <span style="width:7px;height:7px;border-radius:50%;background:#34d399;box-shadow:0 0 8px #34d399;"></span>
+            <span>Live Sky</span>
+          </button>
+        </div>
+
+        <div class="dirA-hero">
+          <div class="dirA-clock">6:42<small>PM</small></div>
+          <div class="dirA-date">Friday, December 4 · Richmond, VA · 46°F Clear</div>
+        </div>
+
+        <!-- Refractive Liquid Glass Astronomy & Pulse Card -->
+        <div class="glass-a">
+          <div class="row-sb" style="margin-bottom:10px;">
+            <span style="font:600 11px/1 'JetBrains Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:#ffd08a;">Richmond Sky &amp; Pulse</span>
+            <span class="tiny-chip">15% Waning Crescent</span>
+          </div>
+          <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center;margin-bottom:12px;">
+            <div style="padding:8px;border-radius:14px;background:rgba(0,0,0,0.22);border:1px solid rgba(255,255,255,0.14);">
+              <b style="display:block;font:700 14px/1.2 'Space Grotesk',sans-serif;">7:08 AM</b>
+              <span style="font:500 10px/1 'JetBrains Mono',monospace;opacity:.75;">SUNRISE</span>
+            </div>
+            <div style="padding:8px;border-radius:14px;background:rgba(0,0,0,0.22);border:1px solid rgba(255,255,255,0.14);">
+              <b style="display:block;font:700 14px/1.2 'Space Grotesk',sans-serif;">4:51 PM</b>
+              <span style="font:500 10px/1 'JetBrains Mono',monospace;opacity:.75;">SUNSET</span>
+            </div>
+            <div style="padding:8px;border-radius:14px;background:rgba(0,0,0,0.22);border:1px solid rgba(255,255,255,0.14);">
+              <b style="display:block;font:700 14px/1.2 'Space Grotesk',sans-serif;color:#6ee7b7;">3 MIN</b>
+              <span style="font:500 10px/1 'JetBrains Mono',monospace;opacity:.75;">GRTC PULSE</span>
+            </div>
+          </div>
+          <div class="row-sb">
+            <button type="button" class="glass-a-pill warm" data-jump="A-swipe" style="flex:1;justify-content:center;">Explore 165 Events →</button>
+            <button type="button" class="glass-a-pill" data-jump="A-atlas">Atlas</button>
+          </div>
+        </div>
+
+        <div class="glass-a" style="padding:14px;">
+          <div class="row-sb" style="margin-bottom:8px;">
+            <strong style="font:700 15px/1.2 'Space Grotesk',sans-serif;">Happening Tonight</strong>
+            <span class="tiny-chip" style="background:rgba(52,211,153,0.22);border-color:rgba(52,211,153,0.45);color:#a7f3d0;">Today · 14 live</span>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:8px;">
+            <div class="row-sb" style="padding:9px 10px;border-radius:14px;background:rgba(0,0,0,0.24);border:1px solid rgba(255,255,255,0.12);">
+              <div>
+                <div style="font:600 13px/1.25 'Plus Jakarta Sans',sans-serif;">Lewis Ginter: GardenFest of Lights</div>
+                <div style="font:500 11px/1.3 'JetBrains Mono',monospace;color:rgba(255,255,255,0.72);">Northside · 4:00 PM – 10:00 PM</div>
+              </div>
+              <span class="glass-a-pill" style="min-height:32px;padding:0 10px;">→</span>
+            </div>
+            <div class="row-sb" style="padding:9px 10px;border-radius:14px;background:rgba(0,0,0,0.24);border:1px solid rgba(255,255,255,0.12);">
+              <div>
+                <div style="font:600 13px/1.25 'Plus Jakarta Sans',sans-serif;">First Fridays Art Walk + Galleries</div>
+                <div style="font:500 11px/1.3 'JetBrains Mono',monospace;color:rgba(255,255,255,0.72);">Broad St Arts District · 5:00 PM</div>
+              </div>
+              <span class="glass-a-pill" style="min-height:32px;padding:0 10px;">→</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- A / SWIPE -->
+      <div class="dirA-scroll sub-hide" data-screen="A-swipe">
+        <div class="dirA-topbar">
+          <div class="dirA-brand">Tonight Deck</div>
+          <span class="tiny-chip" id="aDeckSaved">0 saved</span>
+        </div>
+        <div style="display:flex;gap:6px;overflow-x:auto;padding-bottom:2px;">
+          <button type="button" class="glass-a-pill warm" style="min-height:34px;padding:0 12px;">All Tonight</button>
+          <button type="button" class="glass-a-pill" style="min-height:34px;padding:0 12px;">Holiday</button>
+          <button type="button" class="glass-a-pill" style="min-height:34px;padding:0 12px;">Music</button>
+          <button type="button" class="glass-a-pill" style="min-height:34px;padding:0 12px;">Outdoors</button>
+        </div>
+        <div class="poster-card" id="aPoster">
+          <img src="img/art-swipe-lights.webp" alt="Event art">
+          <div class="poster-top">
+            <span class="tiny-chip" style="background:rgba(16,185,129,0.28);border-color:rgba(110,231,183,0.5);">● Live RVA · <span id="aArea">Northside</span></span>
+            <span class="tiny-chip" id="aDate">DEC 4 · 4:00 PM</span>
+          </div>
+          <div class="poster-bottom">
+            <div style="font:700 20px/1.15 'Space Grotesk',sans-serif;margin-bottom:4px;" id="aTitle">Lewis Ginter GardenFest of Lights</div>
+            <div style="font:500 12px/1.35 'Plus Jakarta Sans',sans-serif;color:rgba(255,255,255,0.84);margin-bottom:12px;" id="aSub">Lakeside Conservatory · Botanical light trails &amp; fire pits</div>
+            <div style="display:flex;gap:8px;">
+              <button type="button" class="glass-a-pill" data-a-swipe="pass" style="flex:1;justify-content:center;">✕ Pass</button>
+              <button type="button" class="glass-a-pill" data-a-swipe="maybe" style="flex:0.8;justify-content:center;">? Maybe</button>
+              <button type="button" class="glass-a-pill warm" data-a-swipe="yes" style="flex:1.1;justify-content:center;">♥ Going</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- A / ATLAS -->
+      <div class="dirA-scroll sub-hide" data-screen="A-atlas">
+        <div class="dirA-topbar">
+          <div class="dirA-brand">Richmond Atlas</div>
+          <span class="tiny-chip">3D + Street</span>
+        </div>
+        <div class="glass-a" style="padding:0;overflow:hidden;">
+          <div style="position:relative;height:260px;">
+            <img src="img/art-rva-day.webp" alt="Richmond 3D architectural diorama preview" style="width:100%;height:100%;object-fit:cover;">
+            <div style="position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(10,16,32,0.85) 100%);"></div>
+            <button type="button" class="glass-a-pill warm" style="position:absolute;top:14px;left:14px;min-height:34px;padding:0 12px;">The Fan · 48</button>
+            <button type="button" class="glass-a-pill map-pin" style="position:absolute;top:48px;right:18px;min-height:34px;padding:0 12px;">Downtown · 49</button>
+            <button type="button" class="glass-a-pill map-pin" style="position:absolute;bottom:52px;left:22px;min-height:34px;padding:0 12px;">Belle Isle · 12</button>
+            <div style="position:absolute;left:14px;bottom:12px;font:700 15px/1.2 'Space Grotesk',sans-serif;">Living Miniature Board · + Street Toggle</div>
+          </div>
+          <div style="padding:14px;">
+            <div style="font:600 13px/1.4 'Plus Jakarta Sans',sans-serif;color:rgba(255,255,255,0.88);">Lush daylight &amp; twilight James River diorama with floating Liquid Glass pins — tap once to flip to CARTO Dark Matter streets.</div>
+          </div>
+        </div>
+        <div class="glass-a" style="padding:14px;">
+          <div class="row-sb" style="margin-bottom:8px;">
+            <strong style="font:700 14px/1.2 'Space Grotesk',sans-serif;">Active Pins Around You</strong>
+            <span class="tiny-chip">8 Neighborhoods</span>
+          </div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <span class="tiny-chip" style="border-color:rgba(255,208,138,0.55);color:#ffd08a;">Museum District · 19</span>
+            <span class="tiny-chip">Scott's Addition · 18</span>
+            <span class="tiny-chip">Carytown · 11</span>
+            <span class="tiny-chip">Church Hill · 8</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Notched Floating Liquid Glass Tab Bar (#44972) -->
+      <div class="lgd-wrap" data-lgd>
+        <svg class="lgd-svg" viewBox="0 0 378 86" preserveAspectRatio="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="lgdFill" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="rgba(255,255,255,0.34)"/>
+              <stop offset="100%" stop-color="rgba(255,255,255,0.14)"/>
+            </linearGradient>
+          </defs>
+          <path id="lgdPath" d="" fill="url(#lgdFill)" stroke="rgba(255,255,255,0.45)" stroke-width="1.2"/>
+        </svg>
+        <div class="lgd-orb" id="lgdOrb" style="left:16.66%;"></div>
+        <div class="lgd-row">
+          <button type="button" class="lgd-item active" data-a-tab="home" data-idx="0">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 20V9h5v11m0-16h7v16m0-9h6v9M2 20h20"/></svg>
+            <span>City</span>
+          </button>
+          <button type="button" class="lgd-item" data-a-tab="swipe" data-idx="1">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="4" width="12" height="16" rx="2"/><path d="m9 11 3-3 3 3m-3 5V8"/></svg>
+            <span>Swipe</span>
+          </button>
+          <button type="button" class="lgd-item" data-a-tab="atlas" data-idx="2">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6.5 9 4l6 2.5L21 4v13.5L15 20l-6-2.5L3 20V6.5Z"/></svg>
+            <span>Atlas</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== DIRECTION B ==================== -->
+    <div class="view-panel dirB" id="panel-B">
+      <div class="dirB-glow"></div>
+
+      <!-- B / HOME -->
+      <div class="dirB-scroll" data-screen="B-home">
+        <div class="row-sb">
+          <div style="font:700 15px/1 'Space Grotesk',sans-serif;letter-spacing:.04em;">RVA <span style="color:#38bdf8;">// ENGINE</span></div>
+          <div class="puck-btn" style="min-height:34px;padding:0 12px;font-size:11px;">● PULSE LIVE · 3M</div>
+        </div>
+
+        <!-- Iridescent Librium Hero Card + Art Peek -->
+        <div class="puck-hero-irid">
+          <div class="row-sb" style="margin-bottom:8px;">
+            <span style="padding:4px 9px;border-radius:999px;background:rgba(5,8,17,0.78);color:#fff;font:700 10px/1 'JetBrains Mono',monospace;">TONIGHT · RICHMOND</span>
+            <strong style="font:700 13px/1 'Space Grotesk',sans-serif;">Dec 4, 2026</strong>
+          </div>
+          <div style="font:800 32px/0.98 'Space Grotesk',sans-serif;letter-spacing:-0.03em;">6:42 PM</div>
+          <div style="font:600 13px/1.35 'Plus Jakarta Sans',sans-serif;opacity:.88;margin-top:4px;">First Fridays Art Walk + GardenFest Lights across 8 neighborhoods</div>
+          <div style="display:flex;gap:8px;margin-top:12px;">
+            <button type="button" class="hw-pill dark" data-b-jump="swipe" style="min-height:38px;padding:0 14px;font-size:12px;">Open Deck →</button>
+            <button type="button" class="hw-pill" data-b-jump="atlas" style="min-height:38px;padding:0 14px;font-size:12px;">Open Atlas</button>
+          </div>
+        </div>
+
+        <!-- Web3Bento #40327 Gauge + Sparkline Row -->
+        <div style="display:grid;grid-template-columns:1.1fr 0.9fr;gap:10px;">
+          <div class="puck-card" style="padding:14px;">
+            <div style="font:600 10px/1 'JetBrains Mono',monospace;color:#7dd3fc;letter-spacing:.08em;">DAYLIGHT ARC</div>
+            <svg viewBox="0 0 160 72" style="width:100%;height:70px;margin-top:6px;">
+              <path d="M 14 62 A 66 66 0 0 1 146 62" fill="none" stroke="rgba(125,211,252,0.18)" stroke-width="8" stroke-linecap="round"/>
+              <path d="M 14 62 A 66 66 0 0 1 118 20" fill="none" stroke="url(#prismG)" stroke-width="8" stroke-linecap="round"/>
+              <defs><linearGradient id="prismG" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#38bdf8"/><stop offset="100%" stop-color="#f472b6"/></linearGradient></defs>
+              <circle cx="118" cy="20" r="6" fill="#fff"/>
+            </svg>
+            <div style="font:700 16px/1 'Space Grotesk',sans-serif;">4:51 PM <span style="font-size:11px;color:#94a3b8;font-weight:500;">Sunset</span></div>
+          </div>
+          <div class="puck-card" style="padding:14px;display:flex;flex-direction:column;justify-content:space-between;">
+            <div style="font:600 10px/1 'JetBrains Mono',monospace;color:#e879f9;letter-spacing:.08em;">TONIGHT'S CROWD</div>
+            <div style="font:700 30px/1 'JetBrains Mono',monospace;letter-spacing:-0.04em;">165</div>
+            <span class="tiny-chip" style="align-self:flex-start;background:rgba(56,189,248,0.18);border-color:rgba(56,189,248,0.45);color:#7dd3fc;">+14 tonight</span>
+          </div>
+        </div>
+
+        <!-- Stacked Interactive My RVA Passes (#40327) -->
+        <div class="puck-card" style="padding:14px;">
+          <div class="row-sb">
+            <span style="font:600 11px/1 'JetBrains Mono',monospace;color:#94a3b8;">MY RVA · TAP TO FAN PASSES</span>
+            <span style="font:600 11px/1 'Plus Jakarta Sans',sans-serif;color:#7dd3fc;">3 Saved</span>
+          </div>
+          <div class="pass-stack" id="bPassStack">
+            <div class="pass-layer p1"><div><strong style="font:700 13px/1 'Space Grotesk',sans-serif;">The Byrd: Classic Film</strong><div style="font-size:11px;opacity:.85;">Carytown · 7:00 PM</div></div><span>🎟</span></div>
+            <div class="pass-layer p2"><div><strong style="font:700 13px/1 'Space Grotesk',sans-serif;">VMFA After 5</strong><div style="font-size:11px;opacity:.85;">Museum District · 6:00 PM</div></div><span>🎨</span></div>
+            <div class="pass-layer p3"><div><strong style="font:700 13px/1 'Space Grotesk',sans-serif;">GardenFest of Lights</strong><div style="font-size:11px;opacity:.85;">Northside · 5:00 PM</div></div><span>✨</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- B / SWIPE -->
+      <div class="dirB-scroll sub-hide" data-screen="B-swipe">
+        <div class="row-sb"><strong style="font:700 18px/1 'Space Grotesk',sans-serif;">Prism Deck</strong><span class="tiny-chip" style="border-color:rgba(125,211,252,0.45);color:#7dd3fc;">Live Dec 4</span></div>
+        <div class="puck-card" style="padding:0;overflow:hidden;">
+          <div style="position:relative;height:290px;">
+            <img src="img/art-swipe-music.webp" alt="Broad St Marquee at night" style="width:100%;height:100%;object-fit:cover;">
+            <div style="position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,#090d1a 100%);"></div>
+            <div class="puck-btn" style="position:absolute;top:12px;left:12px;min-height:32px;padding:0 11px;font-size:11px;">The Fan · Music</div>
+          </div>
+          <div style="padding:16px;">
+            <div style="font:700 20px/1.15 'Space Grotesk',sans-serif;">The Broadberry: Late Brass &amp; Indie Showcase</div>
+            <div style="font:500 12px/1.4 'JetBrains Mono',monospace;color:#7dd3fc;margin:6px 0 14px;">W Broad St · Tonight 8:00 PM · Tickets $22</div>
+            <div style="display:flex;justify-content:center;gap:18px;">
+              <button type="button" class="puck-circle" style="border-color:rgba(248,113,113,0.75);color:#fca5a5;">✕</button>
+              <button type="button" class="puck-circle">?</button>
+              <button type="button" class="puck-circle" style="background:linear-gradient(135deg,#22d3ee,#818cf8);color:#050811;">♥</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- B / ATLAS -->
+      <div class="dirB-scroll sub-hide" data-screen="B-atlas">
+        <div class="row-sb"><strong style="font:700 18px/1 'Space Grotesk',sans-serif;">Spatial Atlas</strong><span class="puck-btn" style="min-height:32px;padding:0 12px;font-size:11px;">8 Sectors</span></div>
+        <div class="puck-card" style="padding:0;overflow:hidden;">
+          <img src="img/art-swipe-river.webp" alt="James River sunset skyline" style="width:100%;height:260px;object-fit:cover;">
+          <div style="padding:16px;">
+            <strong style="font:700 16px/1.2 'Space Grotesk',sans-serif;">Manchester &amp; Belle Isle</strong>
+            <p style="font-size:13px;color:#cbd5e1;margin:6px 0 12px;">Sculpted cyan-glass pins over the glowing twilight James River diorama or CARTO Dark Matter streets.</p>
+            <button type="button" class="puck-btn" style="width:100%;">Switch 3D Maquette / Dark Street Map</button>
+          </div>
+        </div>
+      </div>
+
+      <nav class="dirB-dock">
+        <button type="button" class="dirB-tab active" data-b-tab="home">City HUD</button>
+        <button type="button" class="dirB-tab" data-b-tab="swipe">Prism Deck</button>
+        <button type="button" class="dirB-tab" data-b-tab="atlas">Atlas</button>
+      </nav>
+    </div>
+
+    <!-- ==================== DIRECTION C ==================== -->
+    <div class="view-panel dirC" id="panel-C">
+      <div class="dirC-sky">
+        <img src="img/art-rva-day.webp" alt="Sunlit miniature Richmond Virginia cityscape along James River">
+        <div style="position:absolute;top:14px;left:14px;right:14px;display:flex;justify-content:space-between;align-items:center;z-index:2;">
+          <span class="hw-pill" style="min-height:34px;padding:0 12px;font-size:12px;">
+            <span class="hw-led" style="background:#10b981;box-shadow:0 0 8px #10b981;"></span>
+            RVA Engine
+          </span>
+          <span class="hw-pill dark" style="min-height:34px;padding:0 12px;font-size:11px;">Dec 4 · Live</span>
+        </div>
+      </div>
+
+      <!-- C / HOME -->
+      <div class="dirC-scroll" data-screen="C-home">
+        <div class="crystal-card" style="margin-top:-36px;">
+          <div class="row-sb">
+            <div>
+              <div style="font:600 10.5px/1 'JetBrains Mono',monospace;color:#64748b;letter-spacing:.08em;">RICHMOND EASTERN TIME</div>
+              <div style="font:700 44px/0.95 'Space Grotesk',sans-serif;letter-spacing:-0.04em;margin-top:4px;">6:42 <span style="font-size:16px;color:#ea580c;">PM</span></div>
+            </div>
+            <!-- sleek-ui-elements circular progress ring -->
+            <div style="position:relative;width:68px;height:68px;display:grid;place-items:center;">
+              <svg viewBox="0 0 64 64" style="width:68px;height:68px;transform:rotate(-90deg);">
+                <circle cx="32" cy="32" r="26" fill="none" stroke="rgba(15,23,42,0.1)" stroke-width="6"/>
+                <circle cx="32" cy="32" r="26" fill="none" stroke="#ea580c" stroke-width="6" stroke-dasharray="163" stroke-dashoffset="52" stroke-linecap="round"/>
+              </svg>
+              <span style="position:absolute;font:700 12px/1 'JetBrains Mono',monospace;">68%</span>
+            </div>
+          </div>
+          <div style="display:flex;gap:8px;margin-top:12px;">
+            <button type="button" class="hw-pill dark" data-c-jump="swipe" style="flex:1;justify-content:center;">
+              <span class="hw-led"></span>
+              <span>Tonight's Events</span>
+            </button>
+            <button type="button" class="hw-pill" data-c-jump="atlas">3D Board</button>
+          </div>
+        </div>
+
+        <div class="crystal-card">
+          <div class="row-sb" style="margin-bottom:8px;">
+            <strong style="font:700 15px/1.2 'Space Grotesk',sans-serif;">Today in Richmond</strong>
+            <span class="tiny-chip">GRTC Pulse · 3 min</span>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:8px;">
+            <div class="row-sb" style="padding:10px;border-radius:14px;background:rgba(255,255,255,0.68);border:1px solid #fff;">
+              <div>
+                <div style="font:700 13.5px/1.2 'Plus Jakarta Sans',sans-serif;">Byrd Theatre: Holiday Classics</div>
+                <div style="font:500 11px/1.3 'JetBrains Mono',monospace;color:#475569;">Carytown · 7:00 PM · Mighty Wurlitzer</div>
+              </div>
+              <span class="hw-pill" style="min-height:32px;padding:0 10px;">→</span>
+            </div>
+            <div class="row-sb" style="padding:10px;border-radius:14px;background:rgba(255,255,255,0.68);border:1px solid #fff;">
+              <div>
+                <div style="font:700 13.5px/1.2 'Plus Jakarta Sans',sans-serif;">RVA Illuminates — Kanawha Plaza</div>
+                <div style="font:500 11px/1.3 'JetBrains Mono',monospace;color:#475569;">Downtown · 5:30 PM · Tree Lighting</div>
+              </div>
+              <span class="hw-pill" style="min-height:32px;padding:0 10px;">→</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- C / SWIPE -->
+      <div class="dirC-scroll sub-hide" data-screen="C-swipe">
+        <div class="row-sb"><strong style="font:700 18px/1 'Space Grotesk',sans-serif;">Editorial Stack</strong><span class="tiny-chip">165 Dec Events</span></div>
+        <div class="crystal-card" style="padding:10px;">
+          <div style="height:285px;border-radius:16px;overflow:hidden;position:relative;">
+            <img src="img/art-swipe-river.webp" alt="James River sunset in Richmond" style="width:100%;height:100%;object-fit:cover;">
+            <span class="hw-pill" style="position:absolute;top:10px;left:10px;min-height:32px;padding:0 11px;font-size:11px;">Manchester · Outdoors</span>
+          </div>
+          <div style="padding:12px 6px 6px;">
+            <strong style="font:700 19px/1.2 'Space Grotesk',sans-serif;">James River Sunset + Floodwall Walk</strong>
+            <p style="font-size:12.5px;color:#475569;margin:4px 0 12px;">Brown's Island Footbridge · 4:30 PM Golden Hour</p>
+            <div style="display:flex;gap:8px;">
+              <button type="button" class="hw-pill" style="flex:1;justify-content:center;">✕ Skip</button>
+              <button type="button" class="hw-pill dark" style="flex:1.2;justify-content:center;"><span class="hw-led" style="background:#34d399;box-shadow:0 0 8px #34d399;"></span> Going ✓</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- C / ATLAS -->
+      <div class="dirC-scroll sub-hide" data-screen="C-atlas">
+        <div class="row-sb"><strong style="font:700 18px/1 'Space Grotesk',sans-serif;">Day / Dusk Diorama</strong><span class="tiny-chip">Auto-Time Shift</span></div>
+        <div class="crystal-card" style="padding:12px;">
+          <img src="img/art-rva-twilight.webp" alt="Twilight Richmond skyline transition" style="border-radius:16px;height:230px;width:100%;object-fit:cover;margin-bottom:10px;">
+          <strong style="font:700 15px/1.2 'Space Grotesk',sans-serif;">Sunlight by Day · Skyglass After 5 PM</strong>
+          <p style="font-size:12.5px;color:#475569;margin:6px 0 0;">Pairs crisp daytime miniature diorama lighting (top banner) with golden-hour twilight scenes after sunset — no harsh midnight glare.</p>
+        </div>
+      </div>
+
+      <nav class="dirC-dock">
+        <button type="button" class="dirC-tab active" data-c-tab="home">City</button>
+        <button type="button" class="dirC-tab" data-c-tab="swipe">Swipe</button>
+        <button type="button" class="dirC-tab" data-c-tab="atlas">Atlas</button>
+      </nav>
+    </div>
+  </section>
+
+  <!-- RIGHT COLUMN: 21ST-UI-EXPLORE DIRECTION CONTRACT DETAILS -->
+  <aside class="brief-col" id="dirNotes"></aside>
+</main>
+
+<script>
+(function(){
+  var DECK = [
+    { area:'Northside', date:'DEC 4 · 4:00 PM', title:'Lewis Ginter GardenFest of Lights', sub:'Lakeside Conservatory · Botanical light trails & fire pits', img:'img/art-swipe-lights.webp' },
+    { area:'The Fan', date:'DEC 4 · 7:00 PM', title:'The Byrd Theatre: Holiday Cinema + Organ', sub:'Carytown · Historic 1928 palace · Seated showtime', img:'img/art-swipe-music.webp' },
+    { area:'Manchester', date:'DEC 5 · 4:30 PM', title:'James River & Belle Isle Sunset Loop', sub:'Floodwall & T. Tyler Potterfield Bridge · Golden hour', img:'img/art-swipe-river.webp' }
+  ];
+  var aIdx = 0, aSaved = 0;
+
+  var NOTES = {
+    A: {
+      name: 'Direction A · Skyglass Twilight (Recommended)',
+      idea: 'Restores the living soul of your original RVA Engine — Richmond’s glowing twilight skyline, Main Street Station, James River, and illustrated neighborhood scenes shine directly through real refractive translucent Liquid Glass cards and an animated notched floating-orb dock.',
+      diffs: [
+        ['Atmosphere & Refraction', 'Full-bleed golden-hour twilight Richmond skyline + full-bleed illustrated Swipe posters visible directly through 20px frosted refractive glass.'],
+        ['Navigation & Hardware', 'Curved Notched Floating Orb Tab Bar (#44972) that physically scoops & glides under your active screen, plus beveled optical glass pills (#44445 / #47153).'],
+        ['Tradeoff & Risk', 'Must maintain >= 4.5:1 text scrims over busy areas of photography; includes reduced-transparency fallback for Safari/low-power devices.'],
+        ['Best Fit', 'Best preserves Richmond warmth + modern iOS-26 glass craft without looking like either a cartoon toy or a dead gray terminal.']
+      ],
+      refs: [
+        ['#44445 Liquid Glass', 'https://21st.dev/@aakashmehra/components/liquid-glass-button'],
+        ['#47153 Glass Pill', 'https://21st.dev/@pedro21062014/components/liquid-glass-button'],
+        ['#44972 Notched Dock', 'https://21st.dev/@automateflows/components/liquid-glass-notched-dock'],
+        ['#7902 Location Card', 'https://21st.dev/@lavikatiyar/components/location-card'],
+        ['Ref: 12e2b7e0 + 4ce1b818', '#']
+      ]
+    },
+    B: {
+      name: 'Direction B · Prism Hardware',
+      idea: 'Directly adapts your 3D cyan-ice Liquid Glass pucks photo (411959647) and Librium iridescent UI (still-385b): deep midnight obsidian lit by luminous cyan/violet/amber blooms, iridescent active cards, interactive stacked "My RVA" passes you can fan apart, and thick 3D crystal circular dials.',
+      diffs: [
+        ['Material Physics', 'Sculpted 3D cyan-rimmed translucent glass pucks with inner specular highlights + gradient iridescent hero surfaces instead of monochrome gray chrome.'],
+        ['Composition', 'Dense interactive telemetry cockpit: semicircular arc gauge, dot-matrix crowd counters (#46690), and tappable stacked ticket passes (#40327).'],
+        ['Tradeoff & Risk', 'Feels slightly more tech/fintech/cockpit than warm civic Richmond unless paired with neighborhood photography inside the Swipe & Atlas views.'],
+        ['Best Fit', 'If you want maximum high-contrast dark futurism with thick 3D sculpted buttons and colorful glow.']
+      ],
+      refs: [
+        ['#40327 Web3Bento', 'https://21st.dev/@romanvasnev/components/web3-bento'],
+        ['#46690 Analytic Card', 'https://21st.dev/@admin-pstzxid/components/card-dashboard-analytic'],
+        ['#11494 Cinematic Hero', 'https://21st.dev/@jahed/components/cinematic-landing-hero'],
+        ['Ref: 411959647 + Librium', '#']
+      ]
+    },
+    C: {
+      name: 'Direction C · Sunlit RVA Editorial',
+      idea: 'Breaks completely free of dark-mode clichés by pairing a bright sunlit tilt-shift Richmond miniature panorama with frosted pearl-crystal glass (#sleek-ui-elements) and tactile extruded white/graphite ceramic hardware buttons with a subtle red/green status LED (#375896584).',
+      diffs: [
+        ['Daylight Inversion', 'Light morning-sky architectural miniature palette with crisp dark ink and bright white-rimmed crystal glass (zero dark-gray mud).'],
+        ['Tactile Controls', 'Physical ceramic/hardware pill buttons with 3D underside lip shadows, glowing status LED dots, and circular 68% daylight progress gauge.'],
+        ['Tradeoff & Risk', 'Can glare slightly at night unless automatically paired with Direction A twilight mode after sunset!'],
+        ['Best Fit', 'Incredible paired with Direction A (auto Day C / Night A), or standalone if you prefer bright editorial warmth.']
+      ],
+      refs: [
+        ['#35044 Card Stack', 'https://21st.dev/@kuratlielia/components/card-stack'],
+        ['#7902 Location Card', 'https://21st.dev/@lavikatiyar/components/location-card'],
+        ['Ref: 375896584 + sleek-ui', '#'],
+        ['Ref: 1000_F_1253116897', '#']
+      ]
+    }
+  };
+
+  function barPath(w, cx){
+    var TOP = 24, BAR = 62, H = 86, R = 31, D = 26, SCOOP = 46;
+    var p = 'M0 ' + (TOP + R);
+    for (var x = 0; x <= w; x += 4) {
+      var e = Math.min(x, w - x);
+      var c = e < R ? R - Math.sqrt(Math.max(0, R*R - (R-e)*(R-e))) : 0;
+      var t = Math.min(1, Math.abs(x - cx) / SCOOP);
+      var y = TOP + Math.max(c, D * Math.pow(1 - t*t, 2));
+      p += 'L' + x + ' ' + y.toFixed(1);
+    }
+    return p + 'L' + w + ' ' + (TOP + R) + 'A' + R + ' ' + R + ' 0 0 1 ' + (w - R) + ' ' + H + 'H' + R + 'A' + R + ' ' + R + ' 0 0 1 0 ' + (TOP + R) + 'Z';
+  }
+  function setNotch(idx){
+    var centers = [16.66, 50, 83.33];
+    var cx = 378 * (centers[idx] / 100);
+    var path = document.getElementById('lgdPath');
+    var orb = document.getElementById('lgdOrb');
+    if (path) path.setAttribute('d', barPath(378, cx));
+    if (orb) orb.style.left = centers[idx] + '%';
+  }
+  setNotch(0);
+
+  function renderNotes(dir){
+    var n = NOTES[dir];
+    var links = n.refs.map(function(r){
+      return r[1] === '#'
+        ? '<span class="ref-link">' + r[0] + '</span>'
+        : '<a class="ref-link" href="' + r[1] + '" target="_blank" rel="noopener noreferrer">' + r[0] + ' ↗</a>';
+    }).join('');
+    document.getElementById('dirNotes').innerHTML =
+      '<div class="brief-card">' +
+      '<h2>' + n.name + '</h2>' +
+      '<p style="font-size:14px;line-height:1.55;opacity:.88;margin:0;">' + n.idea + '</p>' +
+      '<div class="brief-grid">' + n.diffs.map(function(d){ return '<div class="kv"><b>' + d[0] + '</b><span>' + d[1] + '</span></div>'; }).join('') + '</div>' +
+      '<div style="margin-top:14px;"><b style="font:600 10.5px/1 JetBrains Mono,monospace;opacity:.7;letter-spacing:.08em;">VERIFIED 21ST.DEV &amp; LOCAL PHOTO REFERENCES</b><div class="ref-links">' + links + '</div></div>' +
+      '</div>' +
+      '<div class="brief-card">' +
+      '<h2>What Stays Constant Across All 3</h2>' +
+      '<p style="font-size:13.5px;line-height:1.55;opacity:.85;margin:0;">All 165 December 2026 Richmond events, 8 neighborhoods, live GRTC Pulse worker + Community worker, sensory/access filters, 5-star winter lights ratings, 3D city board + Street Map toggle, localStorage saves, and strict 44px mobile touch ergonomics.</p>' +
+      '</div>';
+  }
+  renderNotes('A');
+
+  function pickDir(d){
+    document.body.setAttribute('data-dir', d);
+    document.querySelectorAll('[data-dir-pick]').forEach(function(b){
+      var on = b.getAttribute('data-dir-pick') === d;
+      b.classList.toggle('active', on);
+      b.setAttribute('aria-selected', String(on));
+    });
+    document.querySelectorAll('.view-panel').forEach(function(p){
+      p.classList.toggle('active', p.id === 'panel-' + d);
+    });
+    renderNotes(d);
+    if (d === 'A') setNotch(0);
+  }
+
+  document.addEventListener('click', function(e){
+    var db = e.target.closest('[data-dir-pick]');
+    if (db) return pickDir(db.getAttribute('data-dir-pick'));
+
+    var at = e.target.closest('[data-a-tab],[data-jump]');
+    if (at) {
+      var target = at.getAttribute('data-jump') || ('A-' + at.getAttribute('data-a-tab'));
+      var name = target.split('-')[1];
+      document.querySelectorAll('#panel-A [data-screen]').forEach(function(s){
+        s.classList.toggle('sub-hide', s.getAttribute('data-screen') !== target);
+      });
+      var mapIdx = {home:0, swipe:1, atlas:2}[name] || 0;
+      document.querySelectorAll('.lgd-item').forEach(function(t, i){ t.classList.toggle('active', i === mapIdx); });
+      setNotch(mapIdx);
+      return;
+    }
+
+    var sw = e.target.closest('[data-a-swipe]');
+    if (sw) {
+      if (sw.getAttribute('data-a-swipe') === 'yes') { aSaved++; document.getElementById('aDeckSaved').textContent = aSaved + ' saved'; }
+      aIdx = (aIdx + 1) % DECK.length;
+      var ev = DECK[aIdx];
+      document.getElementById('aArea').textContent = ev.area;
+      document.getElementById('aDate').textContent = ev.date;
+      document.getElementById('aTitle').textContent = ev.title;
+      document.getElementById('aSub').textContent = ev.sub;
+      document.querySelector('#aPoster img').src = ev.img;
+      return;
+    }
+
+    var bt = e.target.closest('[data-b-tab],[data-b-jump]');
+    if (bt) {
+      var bName = bt.getAttribute('data-b-tab') || bt.getAttribute('data-b-jump');
+      document.querySelectorAll('#panel-B [data-screen]').forEach(function(s){
+        s.classList.toggle('sub-hide', s.getAttribute('data-screen') !== 'B-' + bName);
+      });
+      document.querySelectorAll('.dirB-tab').forEach(function(t){
+        t.classList.toggle('active', t.getAttribute('data-b-tab') === bName);
+      });
+      return;
+    }
+
+    var stack = e.target.closest('#bPassStack');
+    if (stack) { stack.classList.toggle('fanned'); return; }
+
+    var ct = e.target.closest('[data-c-tab],[data-c-jump]');
+    if (ct) {
+      var cName = ct.getAttribute('data-c-tab') || ct.getAttribute('data-c-jump');
+      document.querySelectorAll('#panel-C [data-screen]').forEach(function(s){
+        s.classList.toggle('sub-hide', s.getAttribute('data-screen') !== 'C-' + cName);
+      });
+      document.querySelectorAll('.dirC-tab').forEach(function(t){
+        t.classList.toggle('active', t.getAttribute('data-c-tab') === cName);
+      });
+    }
+  });
+})();
+</script>
+</body>
+</html>
