@@ -1,8 +1,8 @@
 {
-  "generated_at": "2026-12-15T14:20:45.000Z",
-  "total_events": 994,
+  "generated_at": "2026-12-15T14:28:09.000Z",
+  "total_events": 1007,
   "baseline_events": 77,
-  "live_events": 1024,
+  "live_events": 1037,
   "deduped": 107,
   "sources": [
     {
@@ -14,7 +14,7 @@
       "raw": 60,
       "kept": 57,
       "error": null,
-      "durationMs": 2431
+      "durationMs": 2398
     },
     {
       "id": "eventbrite-henrico",
@@ -25,7 +25,7 @@
       "raw": 16,
       "kept": 10,
       "error": null,
-      "durationMs": 1819
+      "durationMs": 1127
     },
     {
       "id": "eventbrite-chesterfield",
@@ -36,7 +36,7 @@
       "raw": 16,
       "kept": 16,
       "error": null,
-      "durationMs": 1397
+      "durationMs": 1601
     },
     {
       "id": "rictoday",
@@ -47,7 +47,7 @@
       "raw": 30,
       "kept": 18,
       "error": null,
-      "durationMs": 340
+      "durationMs": 744
     },
     {
       "id": "visitrichmond",
@@ -58,7 +58,7 @@
       "raw": 3,
       "kept": 3,
       "error": null,
-      "durationMs": 292
+      "durationMs": 336
     },
     {
       "id": "vcu",
@@ -69,7 +69,7 @@
       "raw": 10,
       "kept": 10,
       "error": null,
-      "durationMs": 665
+      "durationMs": 309
     },
     {
       "id": "henrico",
@@ -80,7 +80,7 @@
       "raw": 24,
       "kept": 3,
       "error": null,
-      "durationMs": 221
+      "durationMs": 249
     },
     {
       "id": "valentine",
@@ -91,7 +91,7 @@
       "raw": 12,
       "kept": 8,
       "error": null,
-      "durationMs": 193
+      "durationMs": 258
     },
     {
       "id": "lewisginter",
@@ -102,7 +102,7 @@
       "raw": 50,
       "kept": 24,
       "error": null,
-      "durationMs": 219
+      "durationMs": 273
     },
     {
       "id": "acwm",
@@ -113,7 +113,7 @@
       "raw": 8,
       "kept": 7,
       "error": null,
-      "durationMs": 1050
+      "durationMs": 888
     },
     {
       "id": "maymont",
@@ -124,7 +124,7 @@
       "raw": 26,
       "kept": 13,
       "error": null,
-      "durationMs": 2564
+      "durationMs": 2128
     },
     {
       "id": "richmondsymphony",
@@ -135,7 +135,7 @@
       "raw": 30,
       "kept": 9,
       "error": null,
-      "durationMs": 199
+      "durationMs": 173
     },
     {
       "id": "camel",
@@ -146,7 +146,7 @@
       "raw": 94,
       "kept": 30,
       "error": null,
-      "durationMs": 1586
+      "durationMs": 1715
     },
     {
       "id": "vmfa",
@@ -157,7 +157,7 @@
       "raw": 13,
       "kept": 11,
       "error": null,
-      "durationMs": 708
+      "durationMs": 636
     },
     {
       "id": "smv",
@@ -168,7 +168,7 @@
       "raw": 7,
       "kept": 7,
       "error": null,
-      "durationMs": 253
+      "durationMs": 1265
     },
     {
       "id": "varep",
@@ -179,7 +179,7 @@
       "raw": 43,
       "kept": 43,
       "error": null,
-      "durationMs": 359
+      "durationMs": 938
     },
     {
       "id": "kickers",
@@ -190,7 +190,7 @@
       "raw": 75,
       "kept": 0,
       "error": null,
-      "durationMs": 328
+      "durationMs": 324
     },
     {
       "id": "rpl",
@@ -201,29 +201,29 @@
       "raw": 3250,
       "kept": 755,
       "error": null,
-      "durationMs": 2002
+      "durationMs": 2156
     },
     {
       "id": "styleweekly",
       "name": "Style Weekly",
       "type": "firecrawl",
       "url": "https://styleweekly.com/events/",
-      "status": "skipped",
-      "raw": 0,
-      "kept": 0,
-      "error": "missing FIRECRAWL_API_KEY",
-      "durationMs": 0
+      "status": "ok",
+      "raw": 1,
+      "kept": 1,
+      "error": null,
+      "durationMs": 2156
     },
     {
       "id": "broadberry",
       "name": "The Broadberry / Richmond Music Hall",
       "type": "firecrawl",
       "url": "https://thebroadberry.com/events/",
-      "status": "skipped",
-      "raw": 0,
-      "kept": 0,
-      "error": "missing FIRECRAWL_API_KEY",
-      "durationMs": 0
+      "status": "ok",
+      "raw": 12,
+      "kept": 12,
+      "error": null,
+      "durationMs": 23871
     },
     {
       "id": "ticketmaster",
