@@ -1,0 +1,108 @@
+{
+  "generated_at": "2026-12-15T13:17:54.000Z",
+  "total_events": 850,
+  "baseline_events": 77,
+  "live_events": 875,
+  "deduped": 102,
+  "sources": [
+    {
+      "id": "eventbrite",
+      "name": "Eventbrite Richmond",
+      "type": "jsonld",
+      "url": "https://www.eventbrite.com/d/va--richmond/events/",
+      "status": "ok",
+      "raw": 60,
+      "kept": 57,
+      "error": null,
+      "durationMs": 2318
+    },
+    {
+      "id": "eventbrite-henrico",
+      "name": "Eventbrite Henrico",
+      "type": "jsonld",
+      "url": "https://www.eventbrite.com/d/va--henrico/events/",
+      "status": "ok",
+      "raw": 16,
+      "kept": 10,
+      "error": null,
+      "durationMs": 1533
+    },
+    {
+      "id": "eventbrite-chesterfield",
+      "name": "Eventbrite Chesterfield",
+      "type": "jsonld",
+      "url": "https://www.eventbrite.com/d/va--chesterfield/events/",
+      "status": "ok",
+      "raw": 16,
+      "kept": 16,
+      "error": null,
+      "durationMs": 1165
+    },
+    {
+      "id": "rictoday",
+      "name": "RICtoday",
+      "type": "jsonld",
+      "url": "https://6amcity.com/va/richmond/events",
+      "status": "ok",
+      "raw": 30,
+      "kept": 22,
+      "error": null,
+      "durationMs": 499
+    },
+    {
+      "id": "visitrichmond",
+      "name": "Visit Richmond",
+      "type": "jsonld",
+      "url": "https://www.visitrichmondva.com/events/",
+      "status": "ok",
+      "raw": 3,
+      "kept": 3,
+      "error": null,
+      "durationMs": 263
+    },
+    {
+      "id": "vcu",
+      "name": "VCU Events Calendar (Localist)",
+      "type": "localist",
+      "url": "https://calendar.vcu.edu/api/2/events",
+      "status": "ok",
+      "raw": 10,
+      "kept": 10,
+      "error": null,
+      "durationMs": 307
+    },
+    {
+      "id": "henrico",
+      "name": "Henrico County Events",
+      "type": "jsonld",
+      "url": "https://henrico.gov/calendar/category/events/",
+      "status": "ok",
+      "raw": 24,
+      "kept": 3,
+      "error": null,
+      "durationMs": 193
+    },
+    {
+      "id": "rpl",
+      "name": "Richmond Public Library (LibCal)",
+      "type": "libcal-ics",
+      "url": "LibCal ICS (9 branches)",
+      "status": "ok",
+      "raw": 3250,
+      "kept": 754,
+      "error": null,
+      "durationMs": 1619
+    },
+    {
+      "id": "styleweekly",
+      "name": "Style Weekly",
+      "type": "firecrawl",
+      "url": "https://styleweekly.com/events/",
+      "status": "skipped",
+      "raw": 0,
+      "kept": 0,
+      "error": "missing FIRECRAWL_API_KEY",
+      "durationMs": 1
+    }
+  ]
+}

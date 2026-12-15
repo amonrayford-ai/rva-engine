@@ -1,0 +1,54 @@
+name: Refresh Richmond events
+
+on:
+  schedule:
+    # 09:15 UTC = 4:15 AM EST / 5:15 AM EDT. Runs after most venues publish next-day events.
+    - cron: "15 9 * * *"
+  workflow_dispatch:
+    inputs:
+      reason:
+        description: "Optional reason for this manual refresh"
+        required: false
+        default: "manual refresh"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: rva-events-refresh
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - name: Check out the site
+        uses: actions/checkout@v4
+
+      - name: Use Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      # Firecrawl is optional and only used for sources that do not expose JSON-LD, ICS or an API.
+      # Add a repository secret named FIRECRAWL_API_KEY to enable Style Weekly and future scrape-only sources.
+      - name: Build the 60-day Richmond event feed
+        env:
+          FIRECRAWL_API_KEY: ${{ secrets.FIRECRAWL_API_KEY }}
+        run: node ingest/build-events.mjs
+
+      - name: Test parsers, dedupe and output contract
+        run: node --test ingest/test/events.test.mjs
+
+      - name: Commit the refreshed feed
+        run: |
+          if git diff --quiet -- events.json events.js ingest/last-run.json; then
+            echo "No event changes; nothing to commit."
+            exit 0
+          fi
+          git config user.name "rva-events-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add events.json events.js ingest/last-run.json
+          git commit -m "chore(events): refresh Richmond events feed"
+          git push

@@ -5,7 +5,7 @@
    install the new worker copies every file whose hash is unchanged out of the previous cache, so a deploy only
    re-downloads what changed (three.js and the images usually stay put). GitHub Pages ignores _headers, so the
    worker has to do this itself. */
-const VERSION = '2.1.1-skyglass-bb47fff742';
+const VERSION = '2.1.2-live-2593d45cfc3c';
 const CACHE = 'rva-engine-' + VERSION;
 const FILES = [
  {
@@ -18,7 +18,7 @@ const FILES = [
  },
  {
   "u": "app.html",
-  "h": "bb47fff74296"
+  "h": "2593d45cfc3c"
  },
  {
   "u": "explore.html",

@@ -1,0 +1,85 @@
+# RVA Events — free live ingestion
+
+The app is static on GitHub Pages, so "live" works like this:
+
+1. A **GitHub Action** runs daily at **09:15 UTC** (4:15 AM EST / 5:15 AM EDT) and on manual dispatch.
+2. `ingest/build-events.mjs` pulls public Richmond sources, normalizes them into the app's event shape, merges the curated baseline, deduplicates, and writes:
+   - `events.json` — the feed (for checks/inspection)
+   - `events.js` — `window.RVA_LIVE_DATA = { ... }`, loaded synchronously by `app.html`
+   - `ingest/last-run.json` — per-source health report
+3. The Action commits changed files to `main`; GitHub Pages redeploys. The app loads `events.js` at open and uses the embedded curated snapshot as an offline fallback.
+4. While a tab is open, `events-live.js` checks `events.json` every 15 minutes and offers a **Refresh** chip when a newer feed exists.
+
+## Current sources (free / keyless)
+
+| Source | Method | Notes |
+|---|---|---|
+| Eventbrite Richmond | JSON-LD on public listing page | ~57 events; date-only listings show "Time TBA" rather than an invented time |
+| Eventbrite Henrico / Chesterfield | JSON-LD on metro listing pages | Metro coverage; duplicates merge with Richmond listings |
+| RICtoday (6AM City) | JSON-LD embedded in React flight payload | ~30 Richmond events; parser handles the escaped payload |
+| Visit Richmond | JSON-LD | Currently exposes 3 featured events on the listing page |
+| VCU Events Calendar | Localist API (`/api/2/events`) | University events/lectures/athletics; 60-day window |
+| Henrico County Events | JSON-LD | County calendar, including Henrico/Chesterfield-area events |
+| Richmond Public Library | LibCal ICS for 9 branches | ~3,250 raw occurrences over 60 days; recurring events are individual ICS entries |
+| Style Weekly | Firecrawl fallback | Enabled only when `FIRECRAWL_API_KEY` is set; currently one event on the dated events page |
+| RVA Engine baseline | `ingest/baseline-events.json` | The 165-event curated snapshot extracted from the previous app build; filtered to the 60-day window |
+
+The current run yields **850 events** (875 live + 77 curated, minus 102 merged duplicates): 677 RPL, 77 baseline, 57 Eventbrite Richmond, 20 RICtoday, 9 VCU, 3 Visit Richmond, 3 Henrico County and 4 Eventbrite Henrico/Chesterfield. Five events have metro localities labeled `Henrico`/`Chesterfield`; `area` falls back to that locality. RPL and baseline dominate because library branches publish many daily programs and the baseline contains curated December events. Add venue/calendar adapters in `ingest/adapters.mjs` to expand coverage.
+
+## Run locally
+
+```bash
+node ingest/build-events.mjs
+node --test ingest/test/events.test.mjs
+```
+
+No npm dependencies are required; Node 20+ (the Action uses Node 22) is sufficient.
+
+Useful flags:
+
+```bash
+node ingest/build-events.mjs --now=2026-12-15T05:00:00Z   # deterministic run
+node ingest/build-events.mjs --no-write                    # dry run, prints counts only
+```
+
+The Firecrawl adapter only runs when `FIRECRAWL_API_KEY` is set. Do not put keys in `app.html`, Git, screenshots or chat; add the key as a GitHub repository secret. With no secret, Style Weekly is reported as `skipped` and the run still succeeds.
+
+## App integration
+
+`tools/integrate-live-events.mjs` patched the built `app.html` once (and is kept for reproducibility):
+
+- Replaced the inline `const RVA_LIVE_DATA` with `const RVA_LIVE_DATA_FALLBACK`.
+- `LIVE_EVENTS` now prefers `window.RVA_LIVE_DATA` (from `events.js`) and falls back to the embedded snapshot.
+- Added `<script src="events.js"></script>` and `<script src="events-live.js" defer></script>` before the boot loader.
+- Recomputed the CSP `script-src` hashes for every inline script.
+- Refreshed `sw.js` asset hashes and bumped the cache version (`2.1.2-live-<app-hash>`).
+
+`events.js`, `events.json` and `events-live.js` are **not** precached by the service worker, so they are fetched fresh on each open; the page itself is network-first in the existing service worker.
+
+### Static fallback
+
+The inline 165-event snapshot is still in `app.html` and remains the offline/fallback source. If `events.js` is blocked or missing, the app boots with the fallback; this was verified in a browser with `events.js` aborted. A separate baseline copy lives in `ingest/baseline-events.json` for the pipeline. Future cleanup should replace the inline fallback with the last generated snapshot when regenerating `app.html`.
+
+## Test coverage
+
+`node --test ingest/test/events.test.mjs` covers:
+
+- America/New_York date parsing (including date-only events)
+- regular JSON-LD and escaped React-flight JSON-LD
+- LibCal ICS parsing
+- normalization into RVA's event contract
+- dedupe/merge priority
+- output contract (unique IDs, allowed categories, valid times, tags)
+- app integration markers, CSP hash consistency, service-worker version, and `events.js`/`events-live.js`
+
+Browser verification was done with Playwright against the local static site:
+- live feed loaded **850 events**, version `2.1.2-live`, no page/console errors;
+- with `events.js` blocked, the app still booted from the embedded fallback with no errors.
+
+## Known limits / next adapters
+
+- This is Phase 1: the app reads a **daily** static snapshot. For hourly live updates, move the same builders to a Cloudflare Worker with a KV/`/events` endpoint; the data contract is already defined.
+- "Every social post" is not guaranteed. Direct X scraping was blocked in earlier work, and Instagram/Facebook/TikTok have login/API constraints. Add approved APIs or licensed sources before promising social completeness.
+- Venue calendars (Altria, Dominion Energy Center, The Broadberry, The Camel, The National, VMFA, Science Museum, Maymont, Lewis Ginter, etc.) and Style Weekly/RVA Hub/CultureWorks need additional adapters or Firecrawl keys.
+- Root/admin review for unverified social or image-only events is not in Phase 1; those should not be auto-published.
+- `events.js` and `events.json` grow with coverage (currently ~850 events, ~1 MB combined); watch page weight and consider splitting later.
