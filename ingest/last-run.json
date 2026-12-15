@@ -1,9 +1,9 @@
 {
-  "generated_at": "2026-12-15T13:21:47.000Z",
-  "total_events": 846,
+  "generated_at": "2026-12-15T13:39:23.000Z",
+  "total_events": 936,
   "baseline_events": 77,
-  "live_events": 871,
-  "deduped": 102,
+  "live_events": 962,
+  "deduped": 103,
   "sources": [
     {
       "id": "eventbrite",
@@ -14,7 +14,7 @@
       "raw": 60,
       "kept": 57,
       "error": null,
-      "durationMs": 2497
+      "durationMs": 2163
     },
     {
       "id": "eventbrite-henrico",
@@ -25,7 +25,7 @@
       "raw": 16,
       "kept": 10,
       "error": null,
-      "durationMs": 1556
+      "durationMs": 1297
     },
     {
       "id": "eventbrite-chesterfield",
@@ -36,7 +36,7 @@
       "raw": 16,
       "kept": 16,
       "error": null,
-      "durationMs": 1318
+      "durationMs": 1289
     },
     {
       "id": "rictoday",
@@ -47,7 +47,7 @@
       "raw": 30,
       "kept": 18,
       "error": null,
-      "durationMs": 348
+      "durationMs": 435
     },
     {
       "id": "visitrichmond",
@@ -58,7 +58,7 @@
       "raw": 3,
       "kept": 3,
       "error": null,
-      "durationMs": 224
+      "durationMs": 243
     },
     {
       "id": "vcu",
@@ -69,7 +69,7 @@
       "raw": 10,
       "kept": 10,
       "error": null,
-      "durationMs": 767
+      "durationMs": 292
     },
     {
       "id": "henrico",
@@ -80,7 +80,84 @@
       "raw": 24,
       "kept": 3,
       "error": null,
-      "durationMs": 208
+      "durationMs": 206
+    },
+    {
+      "id": "valentine",
+      "name": "The Valentine",
+      "type": "jsonld",
+      "url": "https://thevalentine.org/events/",
+      "status": "ok",
+      "raw": 12,
+      "kept": 8,
+      "error": null,
+      "durationMs": 184
+    },
+    {
+      "id": "lewisginter",
+      "name": "Lewis Ginter Botanical Garden",
+      "type": "tribe",
+      "url": "https://www.lewisginter.org/wp-json/tribe/events/v1/events",
+      "status": "ok",
+      "raw": 50,
+      "kept": 24,
+      "error": null,
+      "durationMs": 175
+    },
+    {
+      "id": "acwm",
+      "name": "American Civil War Museum",
+      "type": "tribe",
+      "url": "https://acwm.org/wp-json/tribe/events/v1/events",
+      "status": "ok",
+      "raw": 8,
+      "kept": 7,
+      "error": null,
+      "durationMs": 924
+    },
+    {
+      "id": "maymont",
+      "name": "Maymont",
+      "type": "tribe",
+      "url": "https://maymont.org/wp-json/tribe/events/v1/events",
+      "status": "ok",
+      "raw": 26,
+      "kept": 13,
+      "error": null,
+      "durationMs": 2179
+    },
+    {
+      "id": "richmondsymphony",
+      "name": "Richmond Symphony",
+      "type": "tribe",
+      "url": "https://www.richmondsymphony.com/wp-json/tribe/events/v1/events",
+      "status": "ok",
+      "raw": 30,
+      "kept": 9,
+      "error": null,
+      "durationMs": 182
+    },
+    {
+      "id": "camel",
+      "name": "The Camel",
+      "type": "camel",
+      "url": "https://www.thecamel.org/shows",
+      "status": "ok",
+      "raw": 94,
+      "kept": 30,
+      "error": null,
+      "durationMs": 1630
+    },
+    {
+      "id": "kickers",
+      "name": "Richmond Kickers",
+      "type": "ics",
+      "url": "https://calendar.google.com/calendar/ical/c_16s8n6vbu8m5228149djmeg2og%40group.calendar.google.com/public/basic.ics",
+      "status": "ok",
+      "raw": 75,
+      "kept": 0,
+      "error": null,
+      "durationMs": 352
     },
     {
       "id": "rpl",
@@ -91,7 +168,7 @@
       "raw": 3250,
       "kept": 754,
       "error": null,
-      "durationMs": 1743
+      "durationMs": 1757
     },
     {
       "id": "styleweekly",
@@ -102,6 +179,39 @@
       "raw": 0,
       "kept": 0,
       "error": "missing FIRECRAWL_API_KEY",
+      "durationMs": 0
+    },
+    {
+      "id": "broadberry",
+      "name": "The Broadberry / Richmond Music Hall",
+      "type": "firecrawl",
+      "url": "https://thebroadberry.com/events/",
+      "status": "skipped",
+      "raw": 0,
+      "kept": 0,
+      "error": "missing FIRECRAWL_API_KEY",
+      "durationMs": 0
+    },
+    {
+      "id": "ticketmaster",
+      "name": "Ticketmaster Discovery API (Richmond 40-mile radius)",
+      "type": "ticketmaster",
+      "url": "LibCal ICS (9 branches)",
+      "status": "skipped",
+      "raw": 0,
+      "kept": 0,
+      "error": "missing TICKETMASTER_API_KEY",
+      "durationMs": 0
+    },
+    {
+      "id": "seatgeek",
+      "name": "SeatGeek API (Richmond 40-mile radius)",
+      "type": "seatgeek",
+      "url": "LibCal ICS (9 branches)",
+      "status": "skipped",
+      "raw": 0,
+      "kept": 0,
+      "error": "missing SEATGEEK_CLIENT_ID",
       "durationMs": 0
     }
   ]

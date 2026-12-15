@@ -16,7 +16,7 @@ const RAW_CATEGORY_MAP = [
 ];
 
 const AREA_RULES = [
-  [/altria|monroe park|dominion energy center|carpenter theatre|the national|richmond live|convention center|main library|library - main|coalition theater|valentine|hippodrome|quirk|golden cross/i, "Downtown"],
+  [/altria|monroe park|dominion energy center|carpenter theatre|the national|richmond live|convention center|main library|library - main|coalition theater|valentine|hippodrome|quirk|golden cross|tredegar|acwm|american civil war museum/i, "Downtown"],
   [/byrd|carytown|the fan\b|fan district|monument ave|vcu\b|the camel|visual arts center/i, "The Fan"],
   [/broadberry|scott'?s addition|hardywood|hofheimer|circuit|veil brewing|the answer|strangeways|three notchd|ardent|bingo beer/i, "Scott's Addition"],
   [/vmfa|virginia museum of fine arts|museum district|science museum|smv\b|branch museum|vmhc|virginia museum of history|maymont/i, "Museum District"],

@@ -21,6 +21,8 @@ test("date-only and timed dates parse in America/New_York", () => {
   const timed = parseWhen("2026-12-19T19:30:00-05:00");
   assert.equal(timed.dateOnly, false);
   assert.match(formatMetaDate(timed.epoch, timed.epoch + 3600), /Dec 19/);
+  const localWall = parseWhen("2026-12-16T20:00:00");
+  assert.equal(localWall.epoch, Math.floor(Date.UTC(2026, 11, 17, 1, 0) / 1000), "timezone-less wall time is Richmond ET");
   const d = parseDateOnly("2026-12-19");
   assert.equal(d.endOfDay - d.noon > 36000, true);
 });

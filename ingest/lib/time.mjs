@@ -64,6 +64,13 @@ export function parseWhen(value, fallback = null) {
   if (!raw) return fallback;
   const dateOnly = parseDateOnly(raw);
   if (dateOnly) return { epoch: dateOnly.noon, dateOnly: true, allDay: true, date: `${dateOnly.year}-${String(dateOnly.month).padStart(2, "0")}-${String(dateOnly.day).padStart(2, "0")}` };
+  // Timezone-less wall-clock strings are Richmond local time, not the server's timezone.
+  const localWall = /^(\d{4})-(\d{2})-(\d{2})[T ](\d{2}):(\d{2})(?::(\d{2}))?$/.exec(raw);
+  if (localWall) {
+    const epoch = zonedToEpoch(Number(localWall[1]), Number(localWall[2]), Number(localWall[3]), Number(localWall[4]), Number(localWall[5]));
+    const p = parts(epoch);
+    return { epoch, dateOnly: false, allDay: p.hour === 0 && p.minute === 0, date: localDate(epoch) };
+  }
   const ms = Date.parse(raw);
   if (Number.isFinite(ms)) {
     const epoch = Math.floor(ms / 1000);
