@@ -15,6 +15,7 @@ The app is static on GitHub Pages, so "live" works like this:
 | Source | Method | Notes |
 |---|---|---|
 | Eventbrite Richmond | JSON-LD on public listing page | ~57 events; date-only listings show "Time TBA" rather than an invented time |
+| Eventbrite on GitHub Actions | Firecrawl raw-HTML fallback | Eventbrite returns HTTP 405 to GitHub runner IPs; the same public JSON-LD is parsed from Firecrawl raw HTML |
 | Eventbrite Henrico / Chesterfield | JSON-LD on metro listing pages | Metro coverage; duplicates merge with Richmond listings |
 | RICtoday (6AM City) | JSON-LD embedded in React flight payload | ~30 Richmond events; parser handles the escaped payload |
 | Visit Richmond | JSON-LD | Currently exposes 3 featured events on the listing page |
@@ -37,7 +38,7 @@ The app is static on GitHub Pages, so "live" works like this:
 | SeatGeek API | API | Enabled when `SEATGEEK_CLIENT_ID` is set |
 | RVA Engine baseline | `ingest/baseline-events.json` | The 165-event curated snapshot extracted from the previous app build; filtered to the 60-day window |
 
-The current run with the Firecrawl secret yields **1007 events** (1037 live + 77 curated, minus 107 merged duplicates): 678 RPL, 77 baseline, 56 Eventbrite Richmond, 39 VaRep, 30 The Camel, 24 Lewis Ginter, 16 RICtoday, 13 Maymont, 12 The Broadberry, 11 VMFA, 9 Richmond Symphony, 9 VCU, 8 The Valentine, 7 Science Museum, 7 ACWM, 3 Henrico County, 3 Visit Richmond, 2 Eventbrite Henrico, 2 Eventbrite Chesterfield and 1 Style Weekly. Metro localities are labeled `Henrico`/`Chesterfield`/`Hanover`; `area` falls back to that locality. RPL and baseline still dominate because library branches publish many daily programs and the baseline contains curated December events. Additional coverage unlocks when `TICKETMASTER_API_KEY` and `SEATGEEK_CLIENT_ID` are added.
+The latest GitHub Actions run with the Firecrawl secret produced **1017 events** from **20 live sources** (counts vary slightly run-to-run because these are live feeds). The breakdown is roughly: RPL ~677, baseline ~78, Eventbrite Richmond ~53, VaRep ~39, The Camel ~30, Lewis Ginter ~24, RICtoday ~16–23, The Broadberry ~14, Maymont ~13, VMFA ~11, Richmond Symphony ~9, VCU ~9, Valentine ~8, Science Museum ~7, ACWM ~7, plus metro/other sources. Metro localities are labeled `Henrico`/`Chesterfield`/`Hanover`; `area` falls back to that locality. RPL and baseline still dominate because library branches publish many daily programs and the baseline contains curated December events. Additional coverage unlocks when `TICKETMASTER_API_KEY` and `SEATGEEK_CLIENT_ID` are added.
 
 ## Run locally
 
@@ -86,7 +87,7 @@ The inline 165-event snapshot is still in `app.html` and remains the offline/fal
 - app integration markers, CSP hash consistency, service-worker version, and `events.js`/`events-live.js`
 
 Browser verification was done with Playwright against the local static site:
-- live feed loaded **1007 events**, version `2.1.2-live`, no page/console errors;
+- live feed loaded **1017 events**, version `2.1.2-live`, no page/console errors;
 - with `events.js` blocked, the app still booted from the embedded fallback with no errors.
 
 ## Known limits / next adapters
