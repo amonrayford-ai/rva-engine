@@ -26,6 +26,9 @@ The app is static on GitHub Pages, so "live" works like this:
 | Maymont | WordPress The Events Calendar API | 13 events kept this run |
 | Richmond Symphony | WordPress The Events Calendar API | 9 events kept this run |
 | The Camel | Custom Webflow event adapter + show-detail times | 30 music/comedy/open-mic events |
+| Virginia Museum of Fine Arts | Custom calendar + event-detail parser (Days/Times) | 11 events kept; multi-date events expanded into individual occurrences |
+| Science Museum of Virginia | Custom event-card parser (dates/times) | 7 events kept |
+| Virginia Rep | Custom performance-calendar parser | 39 performances across November Theatre, Hanover Tavern, etc. |
 | Richmond Kickers | Google Calendar ICS | Offseason currently; source remains wired |
 | Richmond Public Library | LibCal ICS for 9 branches | ~3,250 raw occurrences over 60 days; recurring events are individual ICS entries |
 | Style Weekly / The Broadberry | Firecrawl fallback | Enabled only when `FIRECRAWL_API_KEY` is set |
@@ -33,7 +36,7 @@ The app is static on GitHub Pages, so "live" works like this:
 | SeatGeek API | API | Enabled when `SEATGEEK_CLIENT_ID` is set |
 | RVA Engine baseline | `ingest/baseline-events.json` | The 165-event curated snapshot extracted from the previous app build; filtered to the 60-day window |
 
-The current run yields **936 events** (962 live + 77 curated, minus 103 merged duplicates): 677 RPL, 77 baseline, 56 Eventbrite Richmond, 30 The Camel, 24 Lewis Ginter, 16 RICtoday, 13 Maymont, 9 Richmond Symphony, 9 VCU, 8 The Valentine, 7 ACWM, 3 Henrico County, 3 Visit Richmond and 4 Eventbrite Henrico/Chesterfield. Five events have metro localities labeled `Henrico`/`Chesterfield`; `area` falls back to that locality. RPL and baseline still dominate because library branches publish many daily programs and the baseline contains curated December events. Add more adapters in `ingest/adapters.mjs` or add the optional API secrets to expand coverage.
+The current run yields **994 events** (1024 live + 77 curated, minus 107 merged duplicates): 678 RPL, 77 baseline, 56 Eventbrite Richmond, 39 VaRep, 30 The Camel, 24 Lewis Ginter, 16 RICtoday, 13 Maymont, 11 VMFA, 9 Richmond Symphony, 9 VCU, 8 The Valentine, 7 Science Museum, 7 ACWM, 3 Henrico County, 3 Visit Richmond and 4 Eventbrite Henrico/Chesterfield. Metro localities are labeled `Henrico`/`Chesterfield`/`Hanover`; `area` falls back to that locality. RPL and baseline still dominate because library branches publish many daily programs and the baseline contains curated December events. Add more adapters in `ingest/adapters.mjs` or add the optional API secrets to expand coverage.
 
 ## Run locally
 
@@ -82,7 +85,7 @@ The inline 165-event snapshot is still in `app.html` and remains the offline/fal
 - app integration markers, CSP hash consistency, service-worker version, and `events.js`/`events-live.js`
 
 Browser verification was done with Playwright against the local static site:
-- live feed loaded **936 events**, version `2.1.2-live`, no page/console errors;
+- live feed loaded **994 events**, version `2.1.2-live`, no page/console errors;
 - with `events.js` blocked, the app still booted from the embedded fallback with no errors.
 
 ## Known limits / next adapters

@@ -16,10 +16,10 @@ const RAW_CATEGORY_MAP = [
 ];
 
 const AREA_RULES = [
-  [/altria|monroe park|dominion energy center|carpenter theatre|the national|richmond live|convention center|main library|library - main|coalition theater|valentine|hippodrome|quirk|golden cross|tredegar|acwm|american civil war museum/i, "Downtown"],
+  [/altria|monroe park|dominion energy center|carpenter theatre|the national|richmond live|convention center|main library|library - main|coalition theater|valentine|hippodrome|quirk|golden cross|tredegar|acwm|american civil war museum|november theatre|theatre gym|va-rep/i, "Downtown"],
   [/byrd|carytown|the fan\b|fan district|monument ave|vcu\b|the camel|visual arts center/i, "The Fan"],
   [/broadberry|scott'?s addition|hardywood|hofheimer|circuit|veil brewing|the answer|strangeways|three notchd|ardent|bingo beer/i, "Scott's Addition"],
-  [/vmfa|virginia museum of fine arts|museum district|science museum|smv\b|branch museum|vmhc|virginia museum of history|maymont/i, "Museum District"],
+  [/vmfa|virginia museum of fine arts|museum district|science museum|smv\b|branch museum|vmhc|virginia museum of history|maymont|cochrane atrium|cheek theater|pauley center|smurfit|newmarket gallery|altria group gallery/i, "Museum District"],
   [/lewis ginter|ginter park|northside|lakeside|belmont|north avenue/i, "Northside"],
   [/church hill|libby hill|st\.?\s*john|richmond hill|east end|chimborazo/i, "Church Hill"],
   [/shockoe|canal walk|poe museum|17th street|main street station|south of the james/i, "Shockoe Bottom"],
@@ -80,6 +80,7 @@ export function inferArea({ venue = "", address = "", title = "", description = 
 
 export function inferLocality({ address = "", venue = "" } = {}) {
   const text = `${address} ${venue}`;
+  if (/\b(hanover|ashland|mechanicsville)\b/i.test(text)) return "Hanover";
   if (/\b(henrico|glen allen|short pump|innsbrook|tuckahoe|sandston|highland springs)\b/i.test(text)) return "Henrico";
   if (/\b(chesterfield|midlothian|chester|bon air|north chesterfield)\b/i.test(text)) return "Chesterfield";
   return "Richmond";

@@ -128,6 +128,30 @@ export const SOURCES = [
     enabled: true,
   },
   {
+    id: "vmfa",
+    name: "Virginia Museum of Fine Arts",
+    type: "vmfa",
+    url: "https://www.vmfa.museum/calendar/",
+    priority: 74,
+    enabled: true,
+  },
+  {
+    id: "smv",
+    name: "Science Museum of Virginia",
+    type: "smv",
+    url: "https://smv.org/events/",
+    priority: 74,
+    enabled: true,
+  },
+  {
+    id: "varep",
+    name: "Virginia Rep",
+    type: "varep",
+    url: "https://va-rep.org/calendar/",
+    priority: 74,
+    enabled: true,
+  },
+  {
     id: "kickers",
     name: "Richmond Kickers",
     type: "ics",
@@ -410,6 +434,235 @@ async function fetchCamel(source) {
   return { source, raw };
 }
 
+const MONTH_NUM = { jan: 1, feb: 2, mar: 3, apr: 4, may: 5, jun: 6, jul: 7, aug: 8, sep: 9, oct: 10, nov: 11, dec: 12 };
+const BROWSER_UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36";
+
+function yearForMonthDay(month, day, now) {
+  const currentYear = Number(localDate(now).slice(0, 4));
+  let when = parseWhen(`${currentYear}-${String(month).padStart(2, "0")}-${String(day).padStart(2, "0")}`);
+  if (!when) return null;
+  if (when.epoch < now - 14 * 86400) {
+    when = parseWhen(`${currentYear + 1}-${String(month).padStart(2, "0")}-${String(day).padStart(2, "0")}`);
+  }
+  return when;
+}
+
+function parseClockRange(text, dateText) {
+  const cleaned = String(text || "").toLowerCase()
+    .replace(/\u2013|\u2014/g, "-")
+    .replace(/a\.?m\.?/g, "am")
+    .replace(/p\.?m\.?/g, "pm")
+    .replace(/\s+/g, " ")
+    .trim();
+  const range = /(\d{1,2})(?::(\d{2}))?\s*(am|pm)?\s*-\s*(\d{1,2})(?::(\d{2}))?\s*(am|pm)?/.exec(cleaned);
+  let startTime = null;
+  let endTime = null;
+  let single = null;
+  if (range) {
+    const meridiem = range[6] || range[3] || "pm";
+    const firstMeridiem = range[3] || meridiem;
+    const to24 = (hour, mer, fallbackMer) => {
+      let h = Number(hour);
+      const m = mer || fallbackMer;
+      if (h === 12) h = 0;
+      if (m === "pm") h += 12;
+      return h;
+    };
+    const startHour = to24(range[1], firstMeridiem, meridiem);
+    const endHour = to24(range[4], meridiem, meridiem);
+    startTime = `${String(startHour).padStart(2, "0")}:${range[2] || "00"}`;
+    endTime = `${String(endHour).padStart(2, "0")}:${range[5] || "00"}`;
+  } else {
+    single = /(\d{1,2})(?::(\d{2}))?\s*(am|pm)/.exec(cleaned);
+    if (single) {
+      const meridiem = single[3] || "pm";
+      let h = Number(single[1]);
+      if (h === 12) h = 0;
+      if (meridiem === "pm") h += 12;
+      startTime = `${String(h).padStart(2, "0")}:${single[2] || "00"}`;
+    }
+  }
+  if (!startTime) return { allDay: true, start: null, end: null };
+  const start = parseWhen(`${dateText}T${startTime}:00`);
+  if (!start) return { allDay: true, start: null, end: null };
+  let end = null;
+  if (endTime) end = parseWhen(`${dateText}T${endTime}:00`);
+  if (!end || end.epoch <= start.epoch) end = { epoch: start.epoch + 90 * 60 };
+  return { allDay: false, start: start.epoch, end: end.epoch };
+}
+
+async function fetchVmfa(source, now) {
+  const calendar = await fetchText(source.url, { headers: { "user-agent": BROWSER_UA } });
+  const links = [...new Set([...calendar.matchAll(/href="(https:\/\/www\.vmfa\.museum\/events\/[^"#?]+)"/g)].map((match) => match[1]))];
+  const raw = [];
+  await mapLimit(links, 4, async (url) => {
+    try {
+      const page = await fetchText(url, { headers: { "user-agent": BROWSER_UA } });
+      const title = decodeEntities(/<h1[^>]*>([\s\S]*?)<\/h1>/i.exec(page)?.[1]?.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim() || "");
+      const field = (label) => {
+        const match = new RegExp(`>${label}<\\/span>\\s*<span[^>]*>([\\s\\S]*?)<\\/span>`, "i").exec(page);
+        return match ? decodeEntities(match[1].replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim()) : "";
+      };
+      const days = field("Days");
+      const times = field("Times");
+      const location = field("Location");
+      const cost = field("Cost");
+      const description = decodeEntities(/<meta[^>]+name=["']description["'][^>]+content=["']([^"']*)["']/i.exec(page)?.[1] || "").replace(/\s+/g, " ").trim();
+      const image = /<meta[^>]+property=["']og:image["'][^>]+content=["']([^"']+)["']/i.exec(page)?.[1] || "";
+      if (!title) return;
+      const datePattern = /(January|February|March|April|May|June|July|August|September|October|November|December)\s+(\d{1,2}),?\s*([^A-Z]*?)(?=(?:January|February|March|April|May|June|July|August|September|October|November|December)|$)/gi;
+      const instances = [];
+      if (days && times && !/multiple dates/i.test(times)) {
+        const m = /(January|February|March|April|May|June|July|August|September|October|November|December)\s+(\d{1,2})/i.exec(days);
+        if (m) instances.push({ month: m[1], day: m[2], clock: times });
+      } else if (times) {
+        for (const match of times.matchAll(datePattern)) {
+          instances.push({ month: match[1], day: match[2], clock: match[3] || "" });
+        }
+      }
+      if (!instances.length && days) {
+        const m = /(January|February|March|April|May|June|July|August|September|October|November|December)\s+(\d{1,2})/i.exec(days);
+        if (m) instances.push({ month: m[1], day: m[2], clock: times || "" });
+      }
+      for (const instance of instances.slice(0, 8)) {
+        const month = MONTH_NUM[instance.month.slice(0, 3).toLowerCase()];
+        const day = Number(instance.day);
+        const when = yearForMonthDay(month, day, now);
+        if (!when) continue;
+        const dateText = localDate(when.epoch);
+        const clock = parseClockRange(instance.clock, dateText);
+        const start = clock.allDay ? when.epoch : clock.start;
+        const end = clock.allDay ? when.epoch + 2 * 3600 : clock.end;
+        raw.push({
+          title,
+          description,
+          start,
+          end,
+          dateOnly: false,
+          allDay: clock.allDay,
+          venue: location || "VMFA",
+          address: "200 N Arthur Ashe Blvd, Richmond, VA 23220",
+          url,
+          image,
+          categories: ["Arts"],
+          isFree: /^free$|member free/i.test(cost),
+          price: /free/i.test(cost) ? 0 : null,
+          sourceHint: source.id,
+        });
+      }
+    } catch { /* skip one failed event page */ }
+  });
+  return { source, raw };
+}
+
+async function fetchSmv(source, now) {
+  const html = await fetchText(source.url);
+  const slugs = [...new Set([...html.matchAll(/href="(\/explore\/things-to-do\/[a-z0-9-]+\/)"/gi)].map((match) => match[1]))];
+  const raw = [];
+  for (const slug of slugs) {
+    const index = html.indexOf(`href="${slug}"`);
+    if (index < 0) continue;
+    const afterHtml = html.slice(index, index + 1800);
+    const title = decodeEntities(/<h3[^>]*>([\s\S]*?)<\/h3>/i.exec(afterHtml)?.[1]?.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim() || "");
+    if (!title) continue;
+    const beforeText = html.slice(Math.max(0, index - 1800), index).replace(/<[^>]+>/g, " ").replace(/\s+/g, " ");
+    const dates = [...beforeText.matchAll(/\b(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\.?\s+(\d{1,2})\b/g)].slice(-2);
+    if (!dates.length) continue;
+    const times = [...afterHtml.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").matchAll(/\b(\d{1,2}(?::\d{2})?\s*[–-]\s*\d{1,2}(?::\d{2})?\s*[ap]\.?m\.?|\d{1,2}:\d{2}\s*[ap]\.?m\.?)/gi)].map((match) => match[1]);
+    const description = decodeEntities(/name=["']description["'][^>]+content=["']([^"']*)["']/i.exec(html)?.[1] || "");
+    const firstDate = dates[0];
+    const month = MONTH_NUM[firstDate[1].toLowerCase()];
+    const day = Number(firstDate[2]);
+    const when = yearForMonthDay(month, day, now);
+    if (!when) continue;
+    let eventEnd = null;
+    if (dates.length > 1 && dates[1][2] !== firstDate[2]) {
+      const endMonth = MONTH_NUM[dates[1][1].toLowerCase()];
+      const endDay = Number(dates[1][2]);
+      const endWhen = yearForMonthDay(endMonth, endDay, now + 40 * 86400);
+      if (endWhen && endWhen.epoch > when.epoch) eventEnd = endWhen.epoch;
+    }
+    const dateText = localDate(when.epoch);
+    const clock = parseClockRange(String(times[0] || ""), dateText);
+    const start = clock.allDay ? when.epoch : clock.start;
+    const end = eventEnd || (clock.allDay ? when.epoch + 2 * 3600 : clock.end);
+    raw.push({
+      title,
+      description,
+      start,
+      end,
+      dateOnly: false,
+      allDay: clock.allDay,
+      venue: "Science Museum of Virginia",
+      address: "2500 W Broad St, Richmond, VA 23220",
+      url: new URL(slug, "https://smv.org").toString(),
+      categories: ["Arts"],
+      isFree: /free/i.test(title) || /free/i.test(description),
+      price: null,
+      sourceHint: source.id,
+    });
+  }
+  return { source, raw };
+}
+
+async function fetchVarep(source, now) {
+  const first = await fetchText(source.url);
+  const monthLinks = [...new Set([...first.matchAll(/href="(https:\/\/va-rep\.org\/calendar\/\?month=[^"#]+)"/g)].map((match) => match[1].replace(/&#038;|&amp;/g, "&")))];
+  const pages = [first];
+  const seen = new Set();
+  for (const link of monthLinks) {
+    if (seen.has(link)) continue;
+    const match = /month=([A-Za-z]+)\+(\d{4})/.exec(link);
+    if (!match) continue;
+    const linkMonth = MONTH_NUM[match[1].slice(0, 3).toLowerCase()];
+    const linkYear = Number(match[2]);
+    const linkEpoch = parseWhen(`${linkYear}-${String(linkMonth).padStart(2, "0")}-01T12:00:00`);
+    if (!linkEpoch || linkEpoch.epoch < now - 31 * 86400 || linkEpoch.epoch > now + 75 * 86400) continue;
+    seen.add(link);
+    try { pages.push(await fetchText(link)); } catch { /* skip month */ }
+  }
+  const raw = [];
+  for (const html of pages) {
+    const dayStart = /<div id='day-(\d+)' class='[^']*'/g;
+    const matches = [...html.matchAll(dayStart)];
+    for (let index = 0; index < matches.length; index++) {
+      const dayEpoch = Number(matches[index][1]);
+      const segment = html.slice(matches[index].index, matches[index + 1]?.index ?? html.length);
+      const dateText = localDate(dayEpoch);
+      const eventBlocks = segment.split(/<li class="event\b/).slice(1);
+      for (const block of eventBlocks) {
+        const title = decodeEntities(/<p class="event__title">([\s\S]*?)<\/p>/.exec(block)?.[1]?.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim() || "");
+        if (!title) continue;
+        const eventPath = /<a href="(https:\/\/va-rep\.org\/events\/[^"]+)"/.exec(block)?.[1] || source.url;
+        const venue = decodeEntities(/<p class="venue__title">([\s\S]*?)<\/p>/.exec(block)?.[1]?.replace(/<[^>]+>/g, " ").trim() || "Virginia Rep");
+        const address = decodeEntities(/<p class="venue__address">([\s\S]*?)<\/p>/.exec(block)?.[1]?.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim() || "");
+        const performanceLinks = [...block.matchAll(/<a class="buy-link"[^>]*href="([^"]+)"[^>]*>([\s\S]*?)<\/a>/g)];
+        for (const perf of performanceLinks) {
+          const timeText = decodeEntities(perf[2].replace(/<[^>]+>/g, " ").trim());
+          const clock = parseClockRange(timeText, dateText);
+          if (clock.allDay) continue;
+          raw.push({
+            title,
+            description: "",
+            start: clock.start,
+            end: clock.end,
+            dateOnly: false,
+            allDay: false,
+            venue,
+            address,
+            url: perf[1] || eventPath,
+            categories: ["Arts"],
+            isFree: false,
+            price: null,
+            sourceHint: source.id,
+          });
+        }
+      }
+    }
+  }
+  return { source, raw };
+}
+
 async function firecrawlExtract(source) {
   const key = process.env.FIRECRAWL_API_KEY;
   if (!key) return { source, raw: [], skipped: `missing ${source.needsKey || "FIRECRAWL_API_KEY"}` };
@@ -590,6 +843,9 @@ export async function runSource(source) {
     else if (source.type === "tribe") result = await fetchTribe(source);
     else if (source.type === "ics") result = await fetchIcs(source);
     else if (source.type === "camel") result = await fetchCamel(source);
+    else if (source.type === "vmfa") result = await fetchVmfa(source, Math.floor(Date.now() / 1000));
+    else if (source.type === "smv") result = await fetchSmv(source, Math.floor(Date.now() / 1000));
+    else if (source.type === "varep") result = await fetchVarep(source, Math.floor(Date.now() / 1000));
     else if (source.type === "ticketmaster") result = await fetchTicketmaster(source, Math.floor(Date.now() / 1000));
     else if (source.type === "seatgeek") result = await fetchSeatGeek(source, Math.floor(Date.now() / 1000));
     else if (source.type === "firecrawl") result = await firecrawlExtract(source);

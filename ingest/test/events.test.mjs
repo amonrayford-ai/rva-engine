@@ -109,6 +109,9 @@ test("generated live feed, app integration and CSP are consistent", async () => 
   const events = JSON.parse(await readFile(resolve(REPO, "events.json"), "utf8"));
   assert.ok(events.events.length >= 100, "live feed has a meaningful real event set");
   assert.equal(events.meta.window_days, 60);
+  for (const source of ["vmfa", "smv", "varep", "lewisginter", "camel", "maymont"]) {
+    assert.ok(events.events.some((event) => event.source === source), `expected events from ${source}`);
+  }
   const allowedCats = new Set(["Music", "Food", "Arts", "Outdoors"]);
   const ids = new Set();
   for (const event of events.events) {

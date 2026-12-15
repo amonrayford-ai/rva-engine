@@ -1,9 +1,9 @@
 {
-  "generated_at": "2026-12-15T13:39:23.000Z",
-  "total_events": 936,
+  "generated_at": "2026-12-15T14:20:45.000Z",
+  "total_events": 994,
   "baseline_events": 77,
-  "live_events": 962,
-  "deduped": 103,
+  "live_events": 1024,
+  "deduped": 107,
   "sources": [
     {
       "id": "eventbrite",
@@ -14,7 +14,7 @@
       "raw": 60,
       "kept": 57,
       "error": null,
-      "durationMs": 2163
+      "durationMs": 2431
     },
     {
       "id": "eventbrite-henrico",
@@ -25,7 +25,7 @@
       "raw": 16,
       "kept": 10,
       "error": null,
-      "durationMs": 1297
+      "durationMs": 1819
     },
     {
       "id": "eventbrite-chesterfield",
@@ -36,7 +36,7 @@
       "raw": 16,
       "kept": 16,
       "error": null,
-      "durationMs": 1289
+      "durationMs": 1397
     },
     {
       "id": "rictoday",
@@ -47,7 +47,7 @@
       "raw": 30,
       "kept": 18,
       "error": null,
-      "durationMs": 435
+      "durationMs": 340
     },
     {
       "id": "visitrichmond",
@@ -58,7 +58,7 @@
       "raw": 3,
       "kept": 3,
       "error": null,
-      "durationMs": 243
+      "durationMs": 292
     },
     {
       "id": "vcu",
@@ -69,7 +69,7 @@
       "raw": 10,
       "kept": 10,
       "error": null,
-      "durationMs": 292
+      "durationMs": 665
     },
     {
       "id": "henrico",
@@ -80,7 +80,7 @@
       "raw": 24,
       "kept": 3,
       "error": null,
-      "durationMs": 206
+      "durationMs": 221
     },
     {
       "id": "valentine",
@@ -91,7 +91,7 @@
       "raw": 12,
       "kept": 8,
       "error": null,
-      "durationMs": 184
+      "durationMs": 193
     },
     {
       "id": "lewisginter",
@@ -102,7 +102,7 @@
       "raw": 50,
       "kept": 24,
       "error": null,
-      "durationMs": 175
+      "durationMs": 219
     },
     {
       "id": "acwm",
@@ -113,7 +113,7 @@
       "raw": 8,
       "kept": 7,
       "error": null,
-      "durationMs": 924
+      "durationMs": 1050
     },
     {
       "id": "maymont",
@@ -124,7 +124,7 @@
       "raw": 26,
       "kept": 13,
       "error": null,
-      "durationMs": 2179
+      "durationMs": 2564
     },
     {
       "id": "richmondsymphony",
@@ -135,7 +135,7 @@
       "raw": 30,
       "kept": 9,
       "error": null,
-      "durationMs": 182
+      "durationMs": 199
     },
     {
       "id": "camel",
@@ -146,7 +146,40 @@
       "raw": 94,
       "kept": 30,
       "error": null,
-      "durationMs": 1630
+      "durationMs": 1586
+    },
+    {
+      "id": "vmfa",
+      "name": "Virginia Museum of Fine Arts",
+      "type": "vmfa",
+      "url": "https://www.vmfa.museum/calendar/",
+      "status": "ok",
+      "raw": 13,
+      "kept": 11,
+      "error": null,
+      "durationMs": 708
+    },
+    {
+      "id": "smv",
+      "name": "Science Museum of Virginia",
+      "type": "smv",
+      "url": "https://smv.org/events/",
+      "status": "ok",
+      "raw": 7,
+      "kept": 7,
+      "error": null,
+      "durationMs": 253
+    },
+    {
+      "id": "varep",
+      "name": "Virginia Rep",
+      "type": "varep",
+      "url": "https://va-rep.org/calendar/",
+      "status": "ok",
+      "raw": 43,
+      "kept": 43,
+      "error": null,
+      "durationMs": 359
     },
     {
       "id": "kickers",
@@ -157,7 +190,7 @@
       "raw": 75,
       "kept": 0,
       "error": null,
-      "durationMs": 352
+      "durationMs": 328
     },
     {
       "id": "rpl",
@@ -166,9 +199,9 @@
       "url": "LibCal ICS (9 branches)",
       "status": "ok",
       "raw": 3250,
-      "kept": 754,
+      "kept": 755,
       "error": null,
-      "durationMs": 1757
+      "durationMs": 2002
     },
     {
       "id": "styleweekly",
