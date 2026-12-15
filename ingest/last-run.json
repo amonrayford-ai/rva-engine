@@ -1,8 +1,8 @@
 {
-  "generated_at": "2026-12-15T13:17:54.000Z",
-  "total_events": 850,
+  "generated_at": "2026-12-15T13:21:47.000Z",
+  "total_events": 846,
   "baseline_events": 77,
-  "live_events": 875,
+  "live_events": 871,
   "deduped": 102,
   "sources": [
     {
@@ -14,7 +14,7 @@
       "raw": 60,
       "kept": 57,
       "error": null,
-      "durationMs": 2318
+      "durationMs": 2497
     },
     {
       "id": "eventbrite-henrico",
@@ -25,7 +25,7 @@
       "raw": 16,
       "kept": 10,
       "error": null,
-      "durationMs": 1533
+      "durationMs": 1556
     },
     {
       "id": "eventbrite-chesterfield",
@@ -36,7 +36,7 @@
       "raw": 16,
       "kept": 16,
       "error": null,
-      "durationMs": 1165
+      "durationMs": 1318
     },
     {
       "id": "rictoday",
@@ -45,9 +45,9 @@
       "url": "https://6amcity.com/va/richmond/events",
       "status": "ok",
       "raw": 30,
-      "kept": 22,
+      "kept": 18,
       "error": null,
-      "durationMs": 499
+      "durationMs": 348
     },
     {
       "id": "visitrichmond",
@@ -58,7 +58,7 @@
       "raw": 3,
       "kept": 3,
       "error": null,
-      "durationMs": 263
+      "durationMs": 224
     },
     {
       "id": "vcu",
@@ -69,7 +69,7 @@
       "raw": 10,
       "kept": 10,
       "error": null,
-      "durationMs": 307
+      "durationMs": 767
     },
     {
       "id": "henrico",
@@ -80,7 +80,7 @@
       "raw": 24,
       "kept": 3,
       "error": null,
-      "durationMs": 193
+      "durationMs": 208
     },
     {
       "id": "rpl",
@@ -91,7 +91,7 @@
       "raw": 3250,
       "kept": 754,
       "error": null,
-      "durationMs": 1619
+      "durationMs": 1743
     },
     {
       "id": "styleweekly",
@@ -102,7 +102,7 @@
       "raw": 0,
       "kept": 0,
       "error": "missing FIRECRAWL_API_KEY",
-      "durationMs": 1
+      "durationMs": 0
     }
   ]
 }

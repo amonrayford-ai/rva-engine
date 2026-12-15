@@ -24,7 +24,7 @@ The app is static on GitHub Pages, so "live" works like this:
 | Style Weekly | Firecrawl fallback | Enabled only when `FIRECRAWL_API_KEY` is set; currently one event on the dated events page |
 | RVA Engine baseline | `ingest/baseline-events.json` | The 165-event curated snapshot extracted from the previous app build; filtered to the 60-day window |
 
-The current run yields **850 events** (875 live + 77 curated, minus 102 merged duplicates): 677 RPL, 77 baseline, 57 Eventbrite Richmond, 20 RICtoday, 9 VCU, 3 Visit Richmond, 3 Henrico County and 4 Eventbrite Henrico/Chesterfield. Five events have metro localities labeled `Henrico`/`Chesterfield`; `area` falls back to that locality. RPL and baseline dominate because library branches publish many daily programs and the baseline contains curated December events. Add venue/calendar adapters in `ingest/adapters.mjs` to expand coverage.
+The current run yields **846 events** (871 live + 77 curated, minus 102 merged duplicates): 677 RPL, 77 baseline, 57 Eventbrite Richmond, 16 RICtoday, 9 VCU, 3 Visit Richmond, 3 Henrico County and 4 Eventbrite Henrico/Chesterfield. Five events have metro localities labeled `Henrico`/`Chesterfield`; `area` falls back to that locality. RPL and baseline dominate because library branches publish many daily programs and the baseline contains curated December events. Add venue/calendar adapters in `ingest/adapters.mjs` to expand coverage.
 
 ## Run locally
 
@@ -73,7 +73,7 @@ The inline 165-event snapshot is still in `app.html` and remains the offline/fal
 - app integration markers, CSP hash consistency, service-worker version, and `events.js`/`events-live.js`
 
 Browser verification was done with Playwright against the local static site:
-- live feed loaded **850 events**, version `2.1.2-live`, no page/console errors;
+- live feed loaded **846 events**, version `2.1.2-live`, no page/console errors;
 - with `events.js` blocked, the app still booted from the embedded fallback with no errors.
 
 ## Known limits / next adapters

@@ -71,7 +71,7 @@ export function parseWhen(value, fallback = null) {
     return {
       epoch,
       dateOnly: false,
-      allDay: p.hour === 0 && p.minute === 0 && /T00:00(:00)?(\+|-|Z)/.test(raw),
+      allDay: p.hour === 0 && p.minute === 0,
       date: localDate(epoch),
     };
   }
@@ -97,7 +97,8 @@ export function formatMetaDate(start, end, { dateOnly = false, allDay = false } 
     return `${formatMonthDay(start)} – ${formatMonthDay(end)}${allDay ? " · All day" : ` · ${formatTime(start)}`}`;
   }
   const date = `${formatWeekday(start)} ${formatMonthDay(start)}`;
-  if (dateOnly || allDay) return `${date} · Time TBA`;
+  if (dateOnly) return `${date} · Time TBA`;
+  if (allDay) return `${date} · All day`;
   return `${date} · ${formatTime(start)}`;
 }
 

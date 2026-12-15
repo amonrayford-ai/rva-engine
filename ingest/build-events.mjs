@@ -67,7 +67,9 @@ export async function buildEvents({ now = Math.floor(Date.now() / 1000), sources
       sourceName: source.name,
       sourcePriority: source.priority,
     })).filter(Boolean)
-      .filter((event) => event.end >= now - 6 * 3600 && event.start <= windowEnd);
+      .filter((event) => event.end >= now - 6 * 3600 && event.start <= windowEnd)
+      // Drop stale multi-month listings (e.g. last season's market whose end date rolls a year forward).
+      .filter((event) => !(event.start < now - 45 * 86400 && event.end - event.start > 120 * 86400));
     if (!result.error && !result.skipped) liveSuccess++;
     if (!result.error && !result.skipped) liveEvents.push(...normalized);
     reports.push({
