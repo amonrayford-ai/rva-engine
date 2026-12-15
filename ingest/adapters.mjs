@@ -250,8 +250,20 @@ function normalizeLdEvent(ld, { sourceId, sourceName, priority, pageUrl }) {
 }
 
 async function fetchJsonLdSource(source) {
-  const html = await fetchText(source.url);
-  const raw = extractJsonLdEvents(html).map((ld) => normalizeLdEvent(ld, {
+  let html;
+  try {
+    html = await fetchText(source.url);
+  } catch (error) {
+    if (!process.env.FIRECRAWL_API_KEY) throw error;
+    html = await firecrawlRawHtml(source.url);
+  }
+  let events = extractJsonLdEvents(html);
+  // Eventbrite blocks some data-center IPs (e.g. GitHub Actions) with HTTP 405; Firecrawl's raw HTML still carries the JSON-LD.
+  if (!events.length && process.env.FIRECRAWL_API_KEY && source.id.startsWith("eventbrite")) {
+    html = await firecrawlRawHtml(source.url);
+    events = extractJsonLdEvents(html);
+  }
+  const raw = events.map((ld) => normalizeLdEvent(ld, {
     sourceId: source.id,
     sourceName: source.name,
     priority: source.priority,
@@ -688,19 +700,30 @@ async function firecrawlExtract(source) {
     },
     required: ["events"],
   };
-  const response = await fetch("https://api.firecrawl.dev/v2/scrape", {
-    method: "POST",
-    headers: { "content-type": "application/json", authorization: `Bearer ${key}` },
-    body: JSON.stringify({
-      url: source.url,
-      onlyMainContent: true,
-      waitFor: 2500,
-      formats: [{ type: "json", schema }],
-    }),
-    signal: AbortSignal.timeout(60000),
-  });
-  if (!response.ok) throw new Error(`Firecrawl HTTP ${response.status}`);
-  const payload = await response.json();
+  let payload = null;
+  let lastError = null;
+  for (let attempt = 0; attempt < 2; attempt++) {
+    try {
+      const response = await fetch("https://api.firecrawl.dev/v2/scrape", {
+        method: "POST",
+        headers: { "content-type": "application/json", authorization: `Bearer ${key}` },
+        body: JSON.stringify({
+          url: source.url,
+          onlyMainContent: true,
+          waitFor: 2500,
+          formats: [{ type: "json", schema }],
+        }),
+        signal: AbortSignal.timeout(120000),
+      });
+      if (!response.ok) throw new Error(`Firecrawl HTTP ${response.status}`);
+      payload = await response.json();
+      break;
+    } catch (error) {
+      lastError = error;
+      if (attempt === 0) await new Promise((resolve) => setTimeout(resolve, 3000));
+    }
+  }
+  if (!payload) throw lastError || new Error("Firecrawl request failed");
   const data = payload?.data?.json ?? payload?.data?.extract ?? payload?.json ?? payload?.data ?? {};
   const events = Array.isArray(data.events) ? data.events : [];
   const raw = [];
@@ -719,6 +742,22 @@ async function firecrawlExtract(source) {
     });
   }
   return { source, raw };
+}
+
+async function firecrawlRawHtml(url) {
+  const key = process.env.FIRECRAWL_API_KEY;
+  if (!key) throw new Error("missing FIRECRAWL_API_KEY");
+  const response = await fetch("https://api.firecrawl.dev/v2/scrape", {
+    method: "POST",
+    headers: { "content-type": "application/json", authorization: `Bearer ${key}` },
+    body: JSON.stringify({ url, formats: ["rawHtml"], onlyMainContent: false }),
+    signal: AbortSignal.timeout(90000),
+  });
+  if (!response.ok) throw new Error(`Firecrawl rawHtml HTTP ${response.status}`);
+  const payload = await response.json();
+  const html = payload?.data?.rawHtml ?? payload?.data?.html ?? "";
+  if (!html) throw new Error("Firecrawl rawHtml response was empty");
+  return html;
 }
 
 function combineLocalDateTime(localDateText, localTimeText) {
