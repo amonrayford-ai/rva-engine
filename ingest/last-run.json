@@ -1,8 +1,8 @@
 {
-  "generated_at": "2026-12-15T11:38:06.000Z",
-  "total_events": 1017,
-  "baseline_events": 78,
-  "live_events": 1042,
+  "generated_at": "2026-12-16T19:29:17.000Z",
+  "total_events": 997,
+  "baseline_events": 72,
+  "live_events": 1028,
   "deduped": 103,
   "sources": [
     {
@@ -11,10 +11,10 @@
       "type": "jsonld",
       "url": "https://www.eventbrite.com/d/va--richmond/events/",
       "status": "ok",
-      "raw": 59,
-      "kept": 54,
+      "raw": 61,
+      "kept": 57,
       "error": null,
-      "durationMs": 2619
+      "durationMs": 2111
     },
     {
       "id": "eventbrite-henrico",
@@ -23,9 +23,9 @@
       "url": "https://www.eventbrite.com/d/va--henrico/events/",
       "status": "ok",
       "raw": 16,
-      "kept": 10,
+      "kept": 11,
       "error": null,
-      "durationMs": 6222
+      "durationMs": 1312
     },
     {
       "id": "eventbrite-chesterfield",
@@ -36,7 +36,7 @@
       "raw": 16,
       "kept": 16,
       "error": null,
-      "durationMs": 5896
+      "durationMs": 1605
     },
     {
       "id": "rictoday",
@@ -45,9 +45,9 @@
       "url": "https://6amcity.com/va/richmond/events",
       "status": "ok",
       "raw": 30,
-      "kept": 26,
+      "kept": 19,
       "error": null,
-      "durationMs": 524
+      "durationMs": 9812
     },
     {
       "id": "visitrichmond",
@@ -58,7 +58,7 @@
       "raw": 3,
       "kept": 3,
       "error": null,
-      "durationMs": 181
+      "durationMs": 464
     },
     {
       "id": "vcu",
@@ -69,7 +69,7 @@
       "raw": 10,
       "kept": 10,
       "error": null,
-      "durationMs": 501
+      "durationMs": 1018
     },
     {
       "id": "henrico",
@@ -80,7 +80,7 @@
       "raw": 24,
       "kept": 3,
       "error": null,
-      "durationMs": 118
+      "durationMs": 1949
     },
     {
       "id": "valentine",
@@ -89,9 +89,9 @@
       "url": "https://thevalentine.org/events/",
       "status": "ok",
       "raw": 12,
-      "kept": 8,
+      "kept": 9,
       "error": null,
-      "durationMs": 93
+      "durationMs": 152
     },
     {
       "id": "lewisginter",
@@ -102,7 +102,7 @@
       "raw": 50,
       "kept": 24,
       "error": null,
-      "durationMs": 303
+      "durationMs": 1976
     },
     {
       "id": "acwm",
@@ -110,10 +110,10 @@
       "type": "tribe",
       "url": "https://acwm.org/wp-json/tribe/events/v1/events",
       "status": "ok",
-      "raw": 8,
+      "raw": 9,
       "kept": 7,
       "error": null,
-      "durationMs": 896
+      "durationMs": 805
     },
     {
       "id": "maymont",
@@ -122,9 +122,9 @@
       "url": "https://maymont.org/wp-json/tribe/events/v1/events",
       "status": "ok",
       "raw": 26,
-      "kept": 13,
+      "kept": 14,
       "error": null,
-      "durationMs": 2484
+      "durationMs": 1823
     },
     {
       "id": "richmondsymphony",
@@ -135,7 +135,7 @@
       "raw": 30,
       "kept": 9,
       "error": null,
-      "durationMs": 173
+      "durationMs": 2237
     },
     {
       "id": "camel",
@@ -143,10 +143,10 @@
       "type": "camel",
       "url": "https://www.thecamel.org/shows",
       "status": "ok",
-      "raw": 94,
-      "kept": 30,
+      "raw": 97,
+      "kept": 33,
       "error": null,
-      "durationMs": 2355
+      "durationMs": 11493
     },
     {
       "id": "vmfa",
@@ -157,7 +157,7 @@
       "raw": 13,
       "kept": 11,
       "error": null,
-      "durationMs": 913
+      "durationMs": 2277
     },
     {
       "id": "smv",
@@ -168,7 +168,7 @@
       "raw": 7,
       "kept": 7,
       "error": null,
-      "durationMs": 1640
+      "durationMs": 1601
     },
     {
       "id": "varep",
@@ -179,7 +179,7 @@
       "raw": 43,
       "kept": 43,
       "error": null,
-      "durationMs": 417
+      "durationMs": 2791
     },
     {
       "id": "kickers",
@@ -190,7 +190,7 @@
       "raw": 75,
       "kept": 0,
       "error": null,
-      "durationMs": 296
+      "durationMs": 351
     },
     {
       "id": "rpl",
@@ -198,10 +198,10 @@
       "type": "libcal-ics",
       "url": "LibCal ICS (9 branches)",
       "status": "ok",
-      "raw": 3250,
-      "kept": 754,
+      "raw": 3253,
+      "kept": 743,
       "error": null,
-      "durationMs": 2536
+      "durationMs": 3084
     },
     {
       "id": "styleweekly",
@@ -212,7 +212,7 @@
       "raw": 1,
       "kept": 0,
       "error": null,
-      "durationMs": 2200
+      "durationMs": 2390
     },
     {
       "id": "broadberry",
@@ -220,10 +220,10 @@
       "type": "firecrawl",
       "url": "https://thebroadberry.com/events/",
       "status": "ok",
-      "raw": 15,
-      "kept": 14,
+      "raw": 10,
+      "kept": 9,
       "error": null,
-      "durationMs": 143049
+      "durationMs": 144562
     },
     {
       "id": "ticketmaster",
